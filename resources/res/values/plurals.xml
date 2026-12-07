@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="apps_backed_up">
+        <item quantity="one">@string/msg_backup_one_app</item>
+        <item quantity="other">@string/msg_backup_x_apps</item>
+    </plurals>
+    <plurals name="apps_counter">
+        <item quantity="one">@string/apps_count_1</item>
+        <item quantity="other">@string/apps_count</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d new notification</item>
+        <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="positives_counter">
+        <item quantity="one">@string/one_positive</item>
+        <item quantity="other">@string/x_positives</item>
+    </plurals>
+    <plurals name="replies_counter">
+        <item quantity="one">@string/replies_counter_single</item>
+        <item quantity="other">@string/replies_counter_multiple</item>
+    </plurals>
+    <plurals name="review_counter">
+        <item quantity="one">@string/reviews_counter_single</item>
+        <item quantity="other">@string/reviews_counter_multiple</item>
+    </plurals>
+    <plurals name="updates_available">
+        <item quantity="one">@string/update_available_notification</item>
+        <item quantity="other">@string/updates_availables_notification</item>
+    </plurals>
+    <plurals name="updates_left">
+        <item quantity="one">@string/one_update_left</item>
+        <item quantity="other">@string/x_updates_left</item>
+    </plurals>
+</resources>

@@ -1,0 +1,28 @@
+package com.google.android.material.shape;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public class TriangleEdgeTreatment extends EdgeTreatment {
+    private final boolean inside;
+    private final float size;
+
+    public TriangleEdgeTreatment(float f, boolean z) {
+        this.size = f;
+        this.inside = z;
+    }
+
+    @Override // com.google.android.material.shape.EdgeTreatment
+    public void getEdgePath(float f, float f2, float f3, ShapePath shapePath) {
+        boolean z = this.inside;
+        float f4 = this.size;
+        if (!z) {
+            shapePath.lineTo(f2 - (f4 * f3), 0.0f, f2, (-f4) * f3);
+            shapePath.lineTo((this.size * f3) + f2, 0.0f, f, 0.0f);
+        } else {
+            shapePath.lineTo(f2 - (f4 * f3), 0.0f);
+            float f5 = this.size;
+            shapePath.lineTo(f2, f5 * f3, (f5 * f3) + f2, 0.0f);
+            shapePath.lineTo(f, 0.0f);
+        }
+    }
+}

@@ -1,0 +1,27 @@
+package androidx.credentials.exceptions.restorecredential;
+
+import androidx.credentials.exceptions.CreateCredentialException;
+import defpackage.xd0;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+public final class E2eeUnavailableException extends CreateCredentialException {
+    public static final Companion Companion = new Companion(null);
+    public static final String TYPE_E2EE_UNAVAILABLE_EXCEPTION = "androidx.credentials.TYPE_E2EE_UNAVAILABLE_EXCEPTION";
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public E2eeUnavailableException(CharSequence charSequence) {
+        super(TYPE_E2EE_UNAVAILABLE_EXCEPTION, charSequence);
+        charSequence.getClass();
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+    public static final class Companion {
+        public /* synthetic */ Companion(xd0 xd0Var) {
+            this();
+        }
+
+        private Companion() {
+        }
+    }
+}

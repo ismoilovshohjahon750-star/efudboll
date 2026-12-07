@@ -1,0 +1,28 @@
+package com.google.android.material.color.utilities;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public class Blend {
+    private Blend() {
+    }
+
+    public static int cam16Ucs(int i, int i2, double d) {
+        Cam16 cam16FromInt = Cam16.fromInt(i);
+        Cam16 cam16FromInt2 = Cam16.fromInt(i2);
+        double jstar = cam16FromInt.getJstar();
+        double astar = cam16FromInt.getAstar();
+        double bstar = cam16FromInt.getBstar();
+        return Cam16.fromUcs(((cam16FromInt2.getJstar() - jstar) * d) + jstar, ((cam16FromInt2.getAstar() - astar) * d) + astar, ((cam16FromInt2.getBstar() - bstar) * d) + bstar).toInt();
+    }
+
+    public static int harmonize(int i, int i2) {
+        Hct hctFromInt = Hct.fromInt(i);
+        Hct hctFromInt2 = Hct.fromInt(i2);
+        double dMin = Math.min(MathUtils.differenceDegrees(hctFromInt.getHue(), hctFromInt2.getHue()) * 0.5d, 15.0d);
+        return Hct.from(MathUtils.sanitizeDegreesDouble((MathUtils.rotationDirection(hctFromInt.getHue(), hctFromInt2.getHue()) * dMin) + hctFromInt.getHue()), hctFromInt.getChroma(), hctFromInt.getTone()).toInt();
+    }
+
+    public static int hctHue(int i, int i2, double d) {
+        return Hct.from(Cam16.fromInt(cam16Ucs(i, i2, d)).getHue(), Cam16.fromInt(i).getChroma(), ColorUtils.lstarFromArgb(i)).toInt();
+    }
+}

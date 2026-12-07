@@ -1,0 +1,33 @@
+package com.google.android.material.color;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public final class ColorRoles {
+    private final int accent;
+    private final int accentContainer;
+    private final int onAccent;
+    private final int onAccentContainer;
+
+    public ColorRoles(int i, int i2, int i3, int i4) {
+        this.accent = i;
+        this.onAccent = i2;
+        this.accentContainer = i3;
+        this.onAccentContainer = i4;
+    }
+
+    public int getAccent() {
+        return this.accent;
+    }
+
+    public int getAccentContainer() {
+        return this.accentContainer;
+    }
+
+    public int getOnAccent() {
+        return this.onAccent;
+    }
+
+    public int getOnAccentContainer() {
+        return this.onAccentContainer;
+    }
+}

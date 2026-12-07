@@ -1,0 +1,73 @@
+###### Class androidx.compose.ui.platform.TextToolbarHelperMethods (androidx.compose.ui.platform.TextToolbarHelperMethods)
+.class public final Landroidx/compose/ui/platform/TextToolbarHelperMethods;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# static fields
+.field public static final $stable:I
+
+.field public static final INSTANCE:Landroidx/compose/ui/platform/TextToolbarHelperMethods;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 1
+    new-instance v0, Landroidx/compose/ui/platform/TextToolbarHelperMethods;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Landroidx/compose/ui/platform/TextToolbarHelperMethods;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Landroidx/compose/ui/platform/TextToolbarHelperMethods;->INSTANCE:Landroidx/compose/ui/platform/TextToolbarHelperMethods;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public final invalidateContentRect(Landroid/view/ActionMode;)V
+    .registers 2
+
+    .line 1
+    invoke-virtual {p1}, Landroid/view/ActionMode;->invalidateContentRect()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public final startActionMode(Landroid/view/View;Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;
+    .registers 4
+
+    .line 1
+    invoke-virtual {p1, p2, p3}, Landroid/view/View;->startActionMode(Landroid/view/ActionMode$Callback;I)Landroid/view/ActionMode;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method

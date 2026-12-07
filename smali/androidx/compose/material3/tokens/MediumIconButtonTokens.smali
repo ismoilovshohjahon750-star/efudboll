@@ -1,0 +1,388 @@
+###### Class androidx.compose.material3.tokens.MediumIconButtonTokens (androidx.compose.material3.tokens.MediumIconButtonTokens)
+.class public final Landroidx/compose/material3/tokens/MediumIconButtonTokens;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# static fields
+.field public static final $stable:I
+
+.field private static final ContainerHeight:F
+
+.field private static final ContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+.field private static final ContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+.field private static final DefaultLeadingSpace:F
+
+.field private static final DefaultTrailingSpace:F
+
+.field public static final INSTANCE:Landroidx/compose/material3/tokens/MediumIconButtonTokens;
+
+.field private static final IconSize:F
+
+.field private static final NarrowLeadingSpace:F
+
+.field private static final NarrowTrailingSpace:F
+
+.field private static final OutlinedOutlineWidth:F
+
+.field private static final PressedContainerShape:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+.field private static final SelectedContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+.field private static final SelectedContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+.field private static final WideLeadingSpace:F
+
+.field private static final WideTrailingSpace:F
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 5
+
+    .line 1
+    new-instance v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Landroidx/compose/material3/tokens/MediumIconButtonTokens;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->INSTANCE:Landroidx/compose/material3/tokens/MediumIconButtonTokens;
+
+    .line 7
+    .line 8
+    const/high16 v0, 0x42600000    # 56.0f
+
+    .line 9
+    .line 10
+    invoke-static {v0}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 11
+    .line 12
+    .line 13
+    move-result v0
+
+    .line 14
+    sput v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerHeight:F
+
+    .line 15
+    .line 16
+    sget-object v0, Landroidx/compose/material3/tokens/ShapeKeyTokens;->CornerFull:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 17
+    .line 18
+    sput-object v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 19
+    .line 20
+    sget-object v1, Landroidx/compose/material3/tokens/ShapeKeyTokens;->CornerLarge:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 21
+    .line 22
+    sput-object v1, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 23
+    .line 24
+    const/high16 v2, 0x41800000    # 16.0f
+
+    .line 25
+    .line 26
+    invoke-static {v2}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 27
+    .line 28
+    .line 29
+    move-result v3
+
+    .line 30
+    sput v3, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->DefaultLeadingSpace:F
+
+    .line 31
+    .line 32
+    invoke-static {v2}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 33
+    .line 34
+    .line 35
+    move-result v2
+
+    .line 36
+    sput v2, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->DefaultTrailingSpace:F
+
+    .line 37
+    .line 38
+    const/high16 v2, 0x41c00000    # 24.0f
+
+    .line 39
+    .line 40
+    invoke-static {v2}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v3
+
+    .line 44
+    sput v3, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->IconSize:F
+
+    .line 45
+    .line 46
+    const/high16 v3, 0x41400000    # 12.0f
+
+    .line 47
+    .line 48
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 49
+    .line 50
+    .line 51
+    move-result v4
+
+    .line 52
+    sput v4, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->NarrowLeadingSpace:F
+
+    .line 53
+    .line 54
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 55
+    .line 56
+    .line 57
+    move-result v3
+
+    .line 58
+    sput v3, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->NarrowTrailingSpace:F
+
+    .line 59
+    .line 60
+    const/high16 v3, 0x3f800000    # 1.0f
+
+    .line 61
+    .line 62
+    invoke-static {v3}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 63
+    .line 64
+    .line 65
+    move-result v3
+
+    .line 66
+    sput v3, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->OutlinedOutlineWidth:F
+
+    .line 67
+    .line 68
+    sget-object v3, Landroidx/compose/material3/tokens/ShapeKeyTokens;->CornerMedium:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 69
+    .line 70
+    sput-object v3, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->PressedContainerShape:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 71
+    .line 72
+    sput-object v1, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->SelectedContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 73
+    .line 74
+    sput-object v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->SelectedContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 75
+    .line 76
+    invoke-static {v2}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 77
+    .line 78
+    .line 79
+    move-result v0
+
+    .line 80
+    sput v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->WideLeadingSpace:F
+
+    .line 81
+    .line 82
+    invoke-static {v2}, Landroidx/compose/ui/unit/Dp;->constructor-impl(F)F
+
+    .line 83
+    .line 84
+    .line 85
+    move-result v0
+
+    .line 86
+    sput v0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->WideTrailingSpace:F
+
+    .line 87
+    .line 88
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getContainerHeight-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerHeight:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getContainerShapeRound()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+    .registers 1
+
+    .line 1
+    sget-object p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final getContainerShapeSquare()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+    .registers 1
+
+    .line 1
+    sget-object p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->ContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final getDefaultLeadingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->DefaultLeadingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getDefaultTrailingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->DefaultTrailingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getIconSize-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->IconSize:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getNarrowLeadingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->NarrowLeadingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getNarrowTrailingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->NarrowTrailingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getOutlinedOutlineWidth-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->OutlinedOutlineWidth:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getPressedContainerShape()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+    .registers 1
+
+    .line 1
+    sget-object p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->PressedContainerShape:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final getSelectedContainerShapeRound()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+    .registers 1
+
+    .line 1
+    sget-object p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->SelectedContainerShapeRound:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final getSelectedContainerShapeSquare()Landroidx/compose/material3/tokens/ShapeKeyTokens;
+    .registers 1
+
+    .line 1
+    sget-object p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->SelectedContainerShapeSquare:Landroidx/compose/material3/tokens/ShapeKeyTokens;
+
+    .line 2
+    .line 3
+    return-object p0
+.end method
+
+.method public final getWideLeadingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->WideLeadingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final getWideTrailingSpace-D9Ej5fM()F
+    .registers 1
+
+    .line 1
+    sget p0, Landroidx/compose/material3/tokens/MediumIconButtonTokens;->WideTrailingSpace:F
+
+    .line 2
+    .line 3
+    return p0
+.end method

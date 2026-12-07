@@ -1,0 +1,30 @@
+package androidx.recyclerview.widget;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes.dex */
+interface ThreadUtil<T> {
+
+    /* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+    public interface BackgroundCallback<T> {
+        void loadTile(int i, int i2);
+
+        void recycleTile(TileList.Tile<T> tile);
+
+        void refresh(int i);
+
+        void updateRange(int i, int i2, int i3, int i4, int i5);
+    }
+
+    /* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+    public interface MainThreadCallback<T> {
+        void addTile(int i, TileList.Tile<T> tile);
+
+        void removeTile(int i, int i2);
+
+        void updateItemCount(int i, int i2);
+    }
+
+    BackgroundCallback<T> getBackgroundProxy(BackgroundCallback<T> backgroundCallback);
+
+    MainThreadCallback<T> getMainThreadProxy(MainThreadCallback<T> mainThreadCallback);
+}

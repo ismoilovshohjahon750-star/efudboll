@@ -1,0 +1,69 @@
+###### Class androidx.browser.trusted.ScreenOrientation (androidx.browser.trusted.ScreenOrientation)
+.class public final Landroidx/browser/trusted/ScreenOrientation;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/browser/trusted/ScreenOrientation$LockType;
+    }
+.end annotation
+
+
+# static fields
+.field public static final ANY:I = 0x5
+
+.field public static final DEFAULT:I = 0x0
+
+.field public static final LANDSCAPE:I = 0x6
+
+.field public static final LANDSCAPE_PRIMARY:I = 0x3
+
+.field public static final LANDSCAPE_SECONDARY:I = 0x4
+
+.field public static final NATURAL:I = 0x8
+
+.field public static final PORTRAIT:I = 0x7
+
+.field public static final PORTRAIT_PRIMARY:I = 0x1
+
+.field public static final PORTRAIT_SECONDARY:I = 0x2
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+###### Class androidx.browser.trusted.ScreenOrientation.LockType (androidx.browser.trusted.ScreenOrientation$LockType)
+.class public interface abstract annotation Landroidx/browser/trusted/ScreenOrientation$LockType;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Ljava/lang/annotation/Annotation;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/browser/trusted/ScreenOrientation;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x2609
+    name = "LockType"
+.end annotation
+
+.annotation runtime Ljava/lang/annotation/Retention;
+    value = .enum Ljava/lang/annotation/RetentionPolicy;->SOURCE:Ljava/lang/annotation/RetentionPolicy;
+.end annotation

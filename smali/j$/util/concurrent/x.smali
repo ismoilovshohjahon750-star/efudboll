@@ -1,0 +1,421 @@
+###### Class j$.util.concurrent.x (j$.util.concurrent.x)
+.class public final Lj$/util/concurrent/x;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Lj$/util/a1;
+
+
+# instance fields
+.field public a:J
+
+.field public final b:J
+
+.field public final c:J
+
+.field public final d:J
+
+
+# direct methods
+.method public constructor <init>(JJJJ)V
+    .registers 9
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-wide p1, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 5
+    .line 6
+    iput-wide p3, p0, Lj$/util/concurrent/x;->b:J
+
+    .line 7
+    .line 8
+    iput-wide p5, p0, Lj$/util/concurrent/x;->c:J
+
+    .line 9
+    .line 10
+    iput-wide p7, p0, Lj$/util/concurrent/x;->d:J
+
+    .line 11
+    .line 12
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a()Lj$/util/concurrent/x;
+    .registers 10
+
+    .line 1
+    iget-wide v1, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 2
+    .line 3
+    iget-wide v3, p0, Lj$/util/concurrent/x;->b:J
+
+    .line 4
+    .line 5
+    add-long/2addr v3, v1
+
+    .line 6
+    const/4 v0, 0x1
+
+    .line 7
+    ushr-long/2addr v3, v0
+
+    .line 8
+    cmp-long v0, v3, v1
+
+    .line 9
+    .line 10
+    if-gtz v0, :cond_d
+
+    .line 11
+    .line 12
+    const/4 p0, 0x0
+
+    .line 13
+    return-object p0
+
+    .line 14
+    :cond_d
+    new-instance v0, Lj$/util/concurrent/x;
+
+    .line 15
+    .line 16
+    iput-wide v3, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 17
+    .line 18
+    iget-wide v5, p0, Lj$/util/concurrent/x;->c:J
+
+    .line 19
+    .line 20
+    iget-wide v7, p0, Lj$/util/concurrent/x;->d:J
+
+    .line 21
+    .line 22
+    invoke-direct/range {v0 .. v8}, Lj$/util/concurrent/x;-><init>(JJJJ)V
+
+    .line 23
+    .line 24
+    .line 25
+    return-object v0
+.end method
+
+.method public final characteristics()I
+    .registers 1
+
+    .line 1
+    const/16 p0, 0x4540
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public final estimateSize()J
+    .registers 5
+
+    .line 1
+    iget-wide v0, p0, Lj$/util/concurrent/x;->b:J
+
+    .line 2
+    .line 3
+    iget-wide v2, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 4
+    .line 5
+    sub-long/2addr v0, v2
+
+    .line 6
+    return-wide v0
+.end method
+
+.method public final bridge synthetic forEachRemaining(Ljava/lang/Object;)V
+    .registers 2
+
+    .line 37
+    check-cast p1, Ljava/util/function/LongConsumer;
+
+    invoke-virtual {p0, p1}, Lj$/util/concurrent/x;->forEachRemaining(Ljava/util/function/LongConsumer;)V
+
+    return-void
+.end method
+
+.method public final synthetic forEachRemaining(Ljava/util/function/Consumer;)V
+    .registers 2
+
+    .line 38
+    invoke-static {p0, p1}, Lj$/util/c;->c(Lj$/util/a1;Ljava/util/function/Consumer;)V
+
+    return-void
+.end method
+
+.method public final forEachRemaining(Ljava/util/function/LongConsumer;)V
+    .registers 11
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    iget-wide v0, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 5
+    .line 6
+    iget-wide v2, p0, Lj$/util/concurrent/x;->b:J
+
+    .line 7
+    .line 8
+    cmp-long v4, v0, v2
+
+    .line 9
+    .line 10
+    if-gez v4, :cond_23
+
+    .line 11
+    .line 12
+    iput-wide v2, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 13
+    .line 14
+    invoke-static {}, Lj$/util/concurrent/ThreadLocalRandom;->current()Lj$/util/concurrent/ThreadLocalRandom;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object v4
+
+    .line 18
+    :cond_11
+    iget-wide v5, p0, Lj$/util/concurrent/x;->c:J
+
+    .line 19
+    .line 20
+    iget-wide v7, p0, Lj$/util/concurrent/x;->d:J
+
+    .line 21
+    .line 22
+    invoke-virtual {v4, v5, v6, v7, v8}, Lj$/util/concurrent/ThreadLocalRandom;->c(JJ)J
+
+    .line 23
+    .line 24
+    .line 25
+    move-result-wide v5
+
+    .line 26
+    invoke-interface {p1, v5, v6}, Ljava/util/function/LongConsumer;->accept(J)V
+
+    .line 27
+    .line 28
+    .line 29
+    const-wide/16 v5, 0x1
+
+    .line 30
+    .line 31
+    add-long/2addr v0, v5
+
+    .line 32
+    cmp-long v5, v0, v2
+
+    .line 33
+    .line 34
+    if-ltz v5, :cond_11
+
+    .line 35
+    .line 36
+    :cond_23
+    return-void
+.end method
+
+.method public final getComparator()Ljava/util/Comparator;
+    .registers 1
+
+    .line 1
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    .line 2
+    .line 3
+    invoke-direct {p0}, Ljava/lang/IllegalStateException;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    throw p0
+.end method
+
+.method public final synthetic getExactSizeIfKnown()J
+    .registers 3
+
+    .line 1
+    invoke-static {p0}, Lj$/util/c;->d(Lj$/util/Spliterator;)J
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-wide v0
+
+    .line 5
+    return-wide v0
+.end method
+
+.method public final synthetic hasCharacteristics(I)Z
+    .registers 2
+
+    .line 1
+    invoke-static {p0, p1}, Lj$/util/c;->e(Lj$/util/Spliterator;I)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method
+
+.method public final bridge synthetic tryAdvance(Ljava/lang/Object;)Z
+    .registers 2
+
+    .line 36
+    check-cast p1, Ljava/util/function/LongConsumer;
+
+    invoke-virtual {p0, p1}, Lj$/util/concurrent/x;->tryAdvance(Ljava/util/function/LongConsumer;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final synthetic tryAdvance(Ljava/util/function/Consumer;)Z
+    .registers 2
+
+    .line 37
+    invoke-static {p0, p1}, Lj$/util/c;->h(Lj$/util/a1;Ljava/util/function/Consumer;)Z
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final tryAdvance(Ljava/util/function/LongConsumer;)Z
+    .registers 9
+
+    .line 1
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    iget-wide v0, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 5
+    .line 6
+    iget-wide v2, p0, Lj$/util/concurrent/x;->b:J
+
+    .line 7
+    .line 8
+    cmp-long v2, v0, v2
+
+    .line 9
+    .line 10
+    if-gez v2, :cond_21
+
+    .line 11
+    .line 12
+    invoke-static {}, Lj$/util/concurrent/ThreadLocalRandom;->current()Lj$/util/concurrent/ThreadLocalRandom;
+
+    .line 13
+    .line 14
+    .line 15
+    move-result-object v2
+
+    .line 16
+    iget-wide v3, p0, Lj$/util/concurrent/x;->c:J
+
+    .line 17
+    .line 18
+    iget-wide v5, p0, Lj$/util/concurrent/x;->d:J
+
+    .line 19
+    .line 20
+    invoke-virtual {v2, v3, v4, v5, v6}, Lj$/util/concurrent/ThreadLocalRandom;->c(JJ)J
+
+    .line 21
+    .line 22
+    .line 23
+    move-result-wide v2
+
+    .line 24
+    invoke-interface {p1, v2, v3}, Ljava/util/function/LongConsumer;->accept(J)V
+
+    .line 25
+    .line 26
+    .line 27
+    const-wide/16 v2, 0x1
+
+    .line 28
+    .line 29
+    add-long/2addr v0, v2
+
+    .line 30
+    iput-wide v0, p0, Lj$/util/concurrent/x;->a:J
+
+    .line 31
+    .line 32
+    const/4 p0, 0x1
+
+    .line 33
+    return p0
+
+    .line 34
+    :cond_21
+    const/4 p0, 0x0
+
+    .line 35
+    return p0
+.end method
+
+.method public final bridge synthetic trySplit()Lj$/util/Spliterator;
+    .registers 1
+
+    .line 7
+    invoke-virtual {p0}, Lj$/util/concurrent/x;->a()Lj$/util/concurrent/x;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final bridge synthetic trySplit()Lj$/util/a1;
+    .registers 1
+
+    .line 1
+    invoke-virtual {p0}, Lj$/util/concurrent/x;->a()Lj$/util/concurrent/x;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method
+
+.method public final bridge synthetic trySplit()Lj$/util/d1;
+    .registers 1
+
+    .line 6
+    invoke-virtual {p0}, Lj$/util/concurrent/x;->a()Lj$/util/concurrent/x;
+
+    move-result-object p0
+
+    return-object p0
+.end method

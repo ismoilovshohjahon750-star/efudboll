@@ -1,0 +1,49 @@
+package j$.util;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes2.dex */
+public final class c0 {
+    public static final c0 c = new c0();
+    public final boolean a;
+    public final int b;
+
+    public c0() {
+        this.a = false;
+        this.b = 0;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof c0)) {
+            return false;
+        }
+        c0 c0Var = (c0) obj;
+        boolean z = c0Var.a;
+        boolean z2 = this.a;
+        if (z2 && z) {
+            return this.b == c0Var.b;
+        }
+        return z2 == z;
+    }
+
+    public final int hashCode() {
+        if (this.a) {
+            return this.b;
+        }
+        return 0;
+    }
+
+    public final String toString() {
+        if (!this.a) {
+            return "OptionalInt.empty";
+        }
+        return "OptionalInt[" + this.b + "]";
+    }
+
+    public c0(int i) {
+        this.a = true;
+        this.b = i;
+    }
+}

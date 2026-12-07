@@ -1,0 +1,214 @@
+###### Class defpackage.jd4 (jd4)
+.class public final Ljd4;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Ljava/util/concurrent/Callable;
+
+
+# instance fields
+.field public final synthetic a:I
+
+.field public final synthetic b:Ljava/lang/String;
+
+.field public final synthetic c:Ljava/lang/String;
+
+.field public final synthetic d:Ljava/lang/String;
+
+.field public final synthetic e:Lzd4;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lzd4;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+    .registers 6
+
+    .line 1
+    iput p5, p0, Ljd4;->a:I
+
+    .line 2
+    .line 3
+    iput-object p2, p0, Ljd4;->b:Ljava/lang/String;
+
+    .line 4
+    .line 5
+    iput-object p3, p0, Ljd4;->c:Ljava/lang/String;
+
+    .line 6
+    .line 7
+    iput-object p4, p0, Ljd4;->d:Ljava/lang/String;
+
+    .line 8
+    .line 9
+    iput-object p1, p0, Ljd4;->e:Lzd4;
+
+    .line 10
+    .line 11
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 12
+    .line 13
+    .line 14
+    return-void
+.end method
+
+
+# virtual methods
+.method public final call()Ljava/lang/Object;
+    .registers 5
+
+    .line 1
+    iget v0, p0, Ljd4;->a:I
+
+    .line 2
+    .line 3
+    iget-object v1, p0, Ljd4;->d:Ljava/lang/String;
+
+    .line 4
+    .line 5
+    iget-object v2, p0, Ljd4;->c:Ljava/lang/String;
+
+    .line 6
+    .line 7
+    iget-object v3, p0, Ljd4;->b:Ljava/lang/String;
+
+    .line 8
+    .line 9
+    iget-object p0, p0, Ljd4;->e:Lzd4;
+
+    .line 10
+    .line 11
+    packed-switch v0, :pswitch_data_4a
+
+    .line 12
+    .line 13
+    .line 14
+    iget-object p0, p0, Lzd4;->j:Lpj4;
+
+    .line 15
+    .line 16
+    invoke-virtual {p0}, Lpj4;->W()V
+
+    .line 17
+    .line 18
+    .line 19
+    iget-object p0, p0, Lpj4;->p:Lv34;
+
+    .line 20
+    .line 21
+    invoke-static {p0}, Lpj4;->U(Ldj4;)V
+
+    .line 22
+    .line 23
+    .line 24
+    invoke-virtual {p0, v3, v2, v1}, Lv34;->u0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object p0
+
+    .line 28
+    return-object p0
+
+    .line 29
+    :pswitch_1c
+    iget-object p0, p0, Lzd4;->j:Lpj4;
+
+    .line 30
+    .line 31
+    invoke-virtual {p0}, Lpj4;->W()V
+
+    .line 32
+    .line 33
+    .line 34
+    iget-object p0, p0, Lpj4;->p:Lv34;
+
+    .line 35
+    .line 36
+    invoke-static {p0}, Lpj4;->U(Ldj4;)V
+
+    .line 37
+    .line 38
+    .line 39
+    invoke-virtual {p0, v3, v2, v1}, Lv34;->u0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+
+    .line 40
+    .line 41
+    .line 42
+    move-result-object p0
+
+    .line 43
+    return-object p0
+
+    .line 44
+    :pswitch_2b
+    iget-object p0, p0, Lzd4;->j:Lpj4;
+
+    .line 45
+    .line 46
+    invoke-virtual {p0}, Lpj4;->W()V
+
+    .line 47
+    .line 48
+    .line 49
+    iget-object p0, p0, Lpj4;->p:Lv34;
+
+    .line 50
+    .line 51
+    invoke-static {p0}, Lpj4;->U(Ldj4;)V
+
+    .line 52
+    .line 53
+    .line 54
+    invoke-virtual {p0, v3, v2, v1}, Lv34;->q0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+
+    .line 55
+    .line 56
+    .line 57
+    move-result-object p0
+
+    .line 58
+    return-object p0
+
+    .line 59
+    :pswitch_3a
+    iget-object p0, p0, Lzd4;->j:Lpj4;
+
+    .line 60
+    .line 61
+    invoke-virtual {p0}, Lpj4;->W()V
+
+    .line 62
+    .line 63
+    .line 64
+    iget-object p0, p0, Lpj4;->p:Lv34;
+
+    .line 65
+    .line 66
+    invoke-static {p0}, Lpj4;->U(Ldj4;)V
+
+    .line 67
+    .line 68
+    .line 69
+    invoke-virtual {p0, v3, v2, v1}, Lv34;->q0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+
+    .line 70
+    .line 71
+    .line 72
+    move-result-object p0
+
+    .line 73
+    return-object p0
+
+    .line 74
+    nop
+
+    .line 75
+    :pswitch_data_4a
+    .packed-switch 0x0
+        :pswitch_3a
+        :pswitch_2b
+        :pswitch_1c
+    .end packed-switch
+.end method

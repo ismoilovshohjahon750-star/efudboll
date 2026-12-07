@@ -1,0 +1,22 @@
+package j$.util;
+
+import java.util.RandomAccess;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes2.dex */
+public final class k extends i implements RandomAccess {
+    private static final long serialVersionUID = 1530674583602358482L;
+
+    private Object writeReplace() {
+        return new i(this.c);
+    }
+
+    @Override // j$.util.i, java.util.List
+    public final java.util.List subList(int i, int i2) {
+        k kVar;
+        synchronized (this.b) {
+            kVar = new k(this.c.subList(i, i2), this.b);
+        }
+        return kVar;
+    }
+}

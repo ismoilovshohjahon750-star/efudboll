@@ -1,0 +1,9 @@
+###### Class defpackage.io1 (io1)
+.class public interface abstract Lio1;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# virtual methods
+.method public abstract a(Ldo2;Lxw1;)V
+.end method

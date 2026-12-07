@@ -1,0 +1,21 @@
+package defpackage;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public final class lc1 extends cd1 {
+    public final ax0 r;
+
+    public lc1(ax0 ax0Var) {
+        this.r = ax0Var;
+    }
+
+    @Override // defpackage.cd1
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // defpackage.cd1
+    public final void l(Throwable th) {
+        this.r.invoke(th);
+    }
+}

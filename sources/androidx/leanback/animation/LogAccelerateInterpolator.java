@@ -1,0 +1,26 @@
+package androidx.leanback.animation;
+
+import android.animation.TimeInterpolator;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+public class LogAccelerateInterpolator implements TimeInterpolator {
+    int mBase;
+    int mDrift;
+    final float mLogScale;
+
+    public LogAccelerateInterpolator(int i, int i2) {
+        this.mBase = i;
+        this.mDrift = i2;
+        this.mLogScale = 1.0f / computeLog(1.0f, i, i2);
+    }
+
+    public static float computeLog(float f, int i, int i2) {
+        return (i2 * f) + ((float) (-Math.pow(i, -f))) + 1.0f;
+    }
+
+    @Override // android.animation.TimeInterpolator
+    public float getInterpolation(float f) {
+        return 1.0f - (computeLog(1.0f - f, this.mBase, this.mDrift) * this.mLogScale);
+    }
+}

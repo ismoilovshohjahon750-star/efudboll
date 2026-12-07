@@ -1,0 +1,50 @@
+package androidx.compose.foundation.text.input.internal;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes.dex */
+final class MaskCodepointTransformation implements CodepointTransformation {
+    private final char character;
+
+    public MaskCodepointTransformation(char c) {
+        this.character = c;
+    }
+
+    public static /* synthetic */ MaskCodepointTransformation copy$default(MaskCodepointTransformation maskCodepointTransformation, char c, int i, Object obj) {
+        if ((i & 1) != 0) {
+            c = maskCodepointTransformation.character;
+        }
+        return maskCodepointTransformation.copy(c);
+    }
+
+    public final char component1() {
+        return this.character;
+    }
+
+    public final MaskCodepointTransformation copy(char c) {
+        return new MaskCodepointTransformation(c);
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof MaskCodepointTransformation) && this.character == ((MaskCodepointTransformation) obj).character;
+    }
+
+    public final char getCharacter() {
+        return this.character;
+    }
+
+    public int hashCode() {
+        return this.character;
+    }
+
+    public String toString() {
+        return "MaskCodepointTransformation(character=" + this.character + ")";
+    }
+
+    @Override // androidx.compose.foundation.text.input.internal.CodepointTransformation
+    public int transform(int i, int i2) {
+        return this.character;
+    }
+}

@@ -1,0 +1,21 @@
+###### Class androidx.core.text.LocaleKt (androidx.core.text.LocaleKt)
+.class public final Landroidx/core/text/LocaleKt;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# direct methods
+.method public static final getLayoutDirection(Ljava/util/Locale;)I
+    .registers 1
+
+    .line 1
+    invoke-static {p0}, Landroid/text/TextUtils;->getLayoutDirectionFromLocale(Ljava/util/Locale;)I
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method

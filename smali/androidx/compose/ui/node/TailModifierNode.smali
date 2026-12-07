@@ -1,0 +1,97 @@
+###### Class androidx.compose.ui.node.TailModifierNode (androidx.compose.ui.node.TailModifierNode)
+.class public final Landroidx/compose/ui/node/TailModifierNode;
+.super Landroidx/compose/ui/Modifier$Node;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# static fields
+.field public static final $stable:I = 0x8
+
+
+# instance fields
+.field private attachHasBeenRun:Z
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    .line 1
+    invoke-direct {p0}, Landroidx/compose/ui/Modifier$Node;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    const/4 v0, 0x0
+
+    .line 5
+    invoke-virtual {p0, v0}, Landroidx/compose/ui/Modifier$Node;->setAggregateChildKindSet$ui(I)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-void
+.end method
+
+
+# virtual methods
+.method public final getAttachHasBeenRun()Z
+    .registers 1
+
+    .line 1
+    iget-boolean p0, p0, Landroidx/compose/ui/node/TailModifierNode;->attachHasBeenRun:Z
+
+    .line 2
+    .line 3
+    return p0
+.end method
+
+.method public onAttach()V
+    .registers 2
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    iput-boolean v0, p0, Landroidx/compose/ui/node/TailModifierNode;->attachHasBeenRun:Z
+
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public onDetach()V
+    .registers 2
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iput-boolean v0, p0, Landroidx/compose/ui/node/TailModifierNode;->attachHasBeenRun:Z
+
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public final setAttachHasBeenRun(Z)V
+    .registers 2
+
+    .line 1
+    iput-boolean p1, p0, Landroidx/compose/ui/node/TailModifierNode;->attachHasBeenRun:Z
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 1
+
+    .line 1
+    const-string p0, "<tail>"
+
+    .line 2
+    .line 3
+    return-object p0
+.end method

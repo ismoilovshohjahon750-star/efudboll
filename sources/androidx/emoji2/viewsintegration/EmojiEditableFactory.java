@@ -1,0 +1,40 @@
+package androidx.emoji2.viewsintegration;
+
+import android.text.Editable;
+import androidx.emoji2.text.SpannableBuilder;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+final class EmojiEditableFactory extends Editable.Factory {
+    private static final Object INSTANCE_LOCK = new Object();
+    private static volatile Editable.Factory sInstance;
+    private static Class<?> sWatcherClass;
+
+    private EmojiEditableFactory() {
+        try {
+            sWatcherClass = Class.forName("android.text.DynamicLayout$ChangeWatcher", false, EmojiEditableFactory.class.getClassLoader());
+        } catch (Throwable unused) {
+        }
+    }
+
+    public static Editable.Factory getInstance() {
+        if (sInstance == null) {
+            synchronized (INSTANCE_LOCK) {
+                try {
+                    if (sInstance == null) {
+                        sInstance = new EmojiEditableFactory();
+                    }
+                } catch (Throwable th) {
+                    throw th;
+                }
+            }
+        }
+        return sInstance;
+    }
+
+    @Override // android.text.Editable.Factory
+    public Editable newEditable(CharSequence charSequence) {
+        Class<?> cls = sWatcherClass;
+        return cls != null ? SpannableBuilder.create(cls, charSequence) : super.newEditable(charSequence);
+    }
+}

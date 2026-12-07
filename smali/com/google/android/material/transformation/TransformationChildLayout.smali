@@ -1,0 +1,35 @@
+###### Class com.google.android.material.transformation.TransformationChildLayout (com.google.android.material.transformation.TransformationChildLayout)
+.class public Lcom/google/android/material/transformation/TransformationChildLayout;
+.super Lcom/google/android/material/circularreveal/CircularRevealFrameLayout;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation runtime Ljava/lang/Deprecated;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(Landroid/content/Context;)V
+    .registers 3
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-direct {p0, p1, v0}, Lcom/google/android/material/transformation/TransformationChildLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+
+    .line 3
+    .line 4
+    .line 5
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+    .registers 3
+
+    .line 6
+    invoke-direct {p0, p1, p2}, Lcom/google/android/material/circularreveal/CircularRevealFrameLayout;-><init>(Landroid/content/Context;Landroid/util/AttributeSet;)V
+
+    return-void
+.end method

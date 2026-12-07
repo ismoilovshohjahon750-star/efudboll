@@ -1,0 +1,44 @@
+package androidx.activity.contextaware;
+
+import android.content.Context;
+import java.util.Iterator;
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+public final class ContextAwareHelper {
+    private volatile Context context;
+    private final Set<OnContextAvailableListener> listeners = new CopyOnWriteArraySet();
+
+    public final void addOnContextAvailableListener(OnContextAvailableListener onContextAvailableListener) {
+        onContextAvailableListener.getClass();
+        Context context = this.context;
+        if (context != null) {
+            onContextAvailableListener.onContextAvailable(context);
+        }
+        this.listeners.add(onContextAvailableListener);
+    }
+
+    public final void clearAvailableContext() {
+        this.context = null;
+    }
+
+    public final void dispatchOnContextAvailable(Context context) {
+        context.getClass();
+        this.context = context;
+        Iterator<OnContextAvailableListener> it = this.listeners.iterator();
+        while (it.hasNext()) {
+            it.next().onContextAvailable(context);
+        }
+    }
+
+    public final Context peekAvailableContext() {
+        return this.context;
+    }
+
+    public final void removeOnContextAvailableListener(OnContextAvailableListener onContextAvailableListener) {
+        onContextAvailableListener.getClass();
+        this.listeners.remove(onContextAvailableListener);
+    }
+}

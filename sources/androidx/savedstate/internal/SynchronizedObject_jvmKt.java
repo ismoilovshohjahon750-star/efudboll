@@ -1,0 +1,17 @@
+package androidx.savedstate.internal;
+
+import defpackage.zw0;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public final class SynchronizedObject_jvmKt {
+    public static final <T> T synchronizedImpl(SynchronizedObject synchronizedObject, zw0 zw0Var) {
+        T t;
+        synchronizedObject.getClass();
+        zw0Var.getClass();
+        synchronized (synchronizedObject) {
+            t = (T) zw0Var.invoke();
+        }
+        return t;
+    }
+}

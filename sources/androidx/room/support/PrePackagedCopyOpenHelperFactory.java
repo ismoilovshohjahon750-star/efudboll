@@ -1,0 +1,29 @@
+package androidx.room.support;
+
+import androidx.sqlite.db.SupportSQLiteOpenHelper;
+import java.io.File;
+import java.io.InputStream;
+import java.util.concurrent.Callable;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public final class PrePackagedCopyOpenHelperFactory implements SupportSQLiteOpenHelper.Factory {
+    private final String copyFromAssetPath;
+    private final File copyFromFile;
+    private final Callable<InputStream> copyFromInputStream;
+    private final SupportSQLiteOpenHelper.Factory delegate;
+
+    public PrePackagedCopyOpenHelperFactory(String str, File file, Callable<InputStream> callable, SupportSQLiteOpenHelper.Factory factory) {
+        factory.getClass();
+        this.copyFromAssetPath = str;
+        this.copyFromFile = file;
+        this.copyFromInputStream = callable;
+        this.delegate = factory;
+    }
+
+    @Override // androidx.sqlite.db.SupportSQLiteOpenHelper.Factory
+    public SupportSQLiteOpenHelper create(SupportSQLiteOpenHelper.Configuration configuration) {
+        configuration.getClass();
+        return new PrePackagedCopyOpenHelper(configuration.context, this.copyFromAssetPath, this.copyFromFile, this.copyFromInputStream, configuration.callback.version, this.delegate.create(configuration));
+    }
+}

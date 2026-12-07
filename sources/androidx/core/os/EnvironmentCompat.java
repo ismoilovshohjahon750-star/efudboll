@@ -1,0 +1,29 @@
+package androidx.core.os;
+
+import android.os.Environment;
+import java.io.File;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+public final class EnvironmentCompat {
+
+    @Deprecated
+    public static final String MEDIA_UNKNOWN = "unknown";
+
+    /* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+    public static class Api21Impl {
+        private Api21Impl() {
+        }
+
+        public static String getExternalStorageState(File file) {
+            return Environment.getExternalStorageState(file);
+        }
+    }
+
+    private EnvironmentCompat() {
+    }
+
+    public static String getStorageState(File file) {
+        return Api21Impl.getExternalStorageState(file);
+    }
+}

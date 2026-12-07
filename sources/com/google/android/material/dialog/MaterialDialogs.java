@@ -1,0 +1,35 @@
+package com.google.android.material.dialog;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import com.google.android.material.R;
+import com.google.android.material.internal.ThemeEnforcement;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes4.dex */
+public class MaterialDialogs {
+    private MaterialDialogs() {
+    }
+
+    public static Rect getDialogBackgroundInsets(Context context, int i, int i2) {
+        TypedArray typedArrayObtainStyledAttributes = ThemeEnforcement.obtainStyledAttributes(context, null, R.styleable.MaterialAlertDialog, i, i2, new int[0]);
+        int dimensionPixelSize = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialAlertDialog_backgroundInsetStart, context.getResources().getDimensionPixelSize(R.dimen.mtrl_alert_dialog_background_inset_start));
+        int dimensionPixelSize2 = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialAlertDialog_backgroundInsetTop, context.getResources().getDimensionPixelSize(R.dimen.mtrl_alert_dialog_background_inset_top));
+        int dimensionPixelSize3 = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialAlertDialog_backgroundInsetEnd, context.getResources().getDimensionPixelSize(R.dimen.mtrl_alert_dialog_background_inset_end));
+        int dimensionPixelSize4 = typedArrayObtainStyledAttributes.getDimensionPixelSize(R.styleable.MaterialAlertDialog_backgroundInsetBottom, context.getResources().getDimensionPixelSize(R.dimen.mtrl_alert_dialog_background_inset_bottom));
+        typedArrayObtainStyledAttributes.recycle();
+        int layoutDirection = context.getResources().getConfiguration().getLayoutDirection();
+        int i3 = layoutDirection == 1 ? dimensionPixelSize3 : dimensionPixelSize;
+        if (layoutDirection != 1) {
+            dimensionPixelSize = dimensionPixelSize3;
+        }
+        return new Rect(i3, dimensionPixelSize2, dimensionPixelSize, dimensionPixelSize4);
+    }
+
+    public static InsetDrawable insetDrawable(Drawable drawable, Rect rect) {
+        return new InsetDrawable(drawable, rect.left, rect.top, rect.right, rect.bottom);
+    }
+}

@@ -1,0 +1,48 @@
+###### Class androidx.compose.animation.core.AnimationVector (androidx.compose.animation.core.AnimationVector)
+.class public abstract Landroidx/compose/animation/core/AnimationVector;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# static fields
+.field public static final $stable:I
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 5
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Lxd0;)V
+    .registers 2
+
+    .line 1
+    invoke-direct {p0}, Landroidx/compose/animation/core/AnimationVector;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract get$animation_core(I)F
+.end method
+
+.method public abstract getSize$animation_core()I
+.end method
+
+.method public abstract newVector$animation_core()Landroidx/compose/animation/core/AnimationVector;
+.end method
+
+.method public abstract reset$animation_core()V
+.end method
+
+.method public abstract set$animation_core(IF)V
+.end method

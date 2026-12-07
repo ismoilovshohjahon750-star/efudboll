@@ -1,0 +1,123 @@
+###### Class j$.util.stream.w7 (j$.util.stream.w7)
+.class public final Lj$/util/stream/w7;
+.super Lj$/util/stream/y7;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Lj$/util/x0;
+.implements Ljava/util/function/IntConsumer;
+
+
+# instance fields
+.field public e:I
+
+
+# virtual methods
+.method public final accept(I)V
+    .registers 2
+
+    .line 1
+    iput p1, p0, Lj$/util/stream/w7;->e:I
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public final synthetic andThen(Ljava/util/function/IntConsumer;)Ljava/util/function/IntConsumer;
+    .registers 2
+
+    .line 1
+    invoke-static {p0, p1}, Lj$/time/a;->d(Ljava/util/function/IntConsumer;Ljava/util/function/IntConsumer;)Lj$/util/function/e;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method
+
+.method public final b(Lj$/util/Spliterator;)Lj$/util/Spliterator;
+    .registers 3
+
+    .line 1
+    check-cast p1, Lj$/util/x0;
+
+    .line 2
+    .line 3
+    new-instance v0, Lj$/util/stream/w7;
+
+    .line 4
+    .line 5
+    invoke-direct {v0, p1, p0}, Lj$/util/stream/b8;-><init>(Lj$/util/Spliterator;Lj$/util/stream/b8;)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-object v0
+.end method
+
+.method public final synthetic forEachRemaining(Ljava/util/function/Consumer;)V
+    .registers 2
+
+    .line 1
+    invoke-static {p0, p1}, Lj$/util/c;->b(Lj$/util/x0;Ljava/util/function/Consumer;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public final g(Ljava/lang/Object;)V
+    .registers 2
+
+    .line 1
+    check-cast p1, Ljava/util/function/IntConsumer;
+
+    .line 2
+    .line 3
+    iget p0, p0, Lj$/util/stream/w7;->e:I
+
+    .line 4
+    .line 5
+    invoke-interface {p1, p0}, Ljava/util/function/IntConsumer;->accept(I)V
+
+    .line 6
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method public final j()Lj$/util/stream/f7;
+    .registers 1
+
+    .line 1
+    new-instance p0, Lj$/util/stream/d7;
+
+    .line 2
+    .line 3
+    invoke-direct {p0}, Lj$/util/stream/d7;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    return-object p0
+.end method
+
+.method public final synthetic tryAdvance(Ljava/util/function/Consumer;)Z
+    .registers 2
+
+    .line 1
+    invoke-static {p0, p1}, Lj$/util/c;->g(Lj$/util/x0;Ljava/util/function/Consumer;)Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    return p0
+.end method

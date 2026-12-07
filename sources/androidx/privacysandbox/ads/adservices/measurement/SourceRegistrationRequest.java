@@ -1,0 +1,82 @@
+package androidx.privacysandbox.ads.adservices.measurement;
+
+import android.net.Uri;
+import android.view.InputEvent;
+import androidx.privacysandbox.ads.adservices.common.ExperimentalFeatures;
+import defpackage.cc1;
+import defpackage.rg3;
+import defpackage.xd0;
+import java.util.List;
+
+/* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+/* JADX INFO: loaded from: classes3.dex */
+@ExperimentalFeatures.RegisterSourceOptIn
+public final class SourceRegistrationRequest {
+    private final InputEvent inputEvent;
+    private final List<Uri> registrationUris;
+
+    /* JADX INFO: compiled from: r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c */
+    public static final class Builder {
+        private InputEvent inputEvent;
+        private final List<Uri> registrationUris;
+
+        /* JADX WARN: Multi-variable type inference failed */
+        public Builder(List<? extends Uri> list) {
+            list.getClass();
+            this.registrationUris = list;
+        }
+
+        public final SourceRegistrationRequest build() {
+            return new SourceRegistrationRequest(this.registrationUris, this.inputEvent);
+        }
+
+        public final Builder setInputEvent(InputEvent inputEvent) {
+            inputEvent.getClass();
+            this.inputEvent = inputEvent;
+            return this;
+        }
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public SourceRegistrationRequest(List<? extends Uri> list, InputEvent inputEvent) {
+        list.getClass();
+        this.registrationUris = list;
+        this.inputEvent = inputEvent;
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof SourceRegistrationRequest)) {
+            return false;
+        }
+        SourceRegistrationRequest sourceRegistrationRequest = (SourceRegistrationRequest) obj;
+        return cc1.f(this.registrationUris, sourceRegistrationRequest.registrationUris) && cc1.f(this.inputEvent, sourceRegistrationRequest.inputEvent);
+    }
+
+    public final InputEvent getInputEvent() {
+        return this.inputEvent;
+    }
+
+    public final List<Uri> getRegistrationUris() {
+        return this.registrationUris;
+    }
+
+    public int hashCode() {
+        int iHashCode = this.registrationUris.hashCode();
+        InputEvent inputEvent = this.inputEvent;
+        if (inputEvent == null) {
+            return iHashCode;
+        }
+        return inputEvent.hashCode() + (iHashCode * 31);
+    }
+
+    public String toString() {
+        return rg3.q("AppSourcesRegistrationRequest { ", "RegistrationUris=[" + this.registrationUris + "], InputEvent=" + this.inputEvent, " }");
+    }
+
+    public /* synthetic */ SourceRegistrationRequest(List list, InputEvent inputEvent, int i, xd0 xd0Var) {
+        this(list, (i & 2) != 0 ? null : inputEvent);
+    }
+}

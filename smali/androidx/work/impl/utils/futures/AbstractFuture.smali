@@ -1,0 +1,4669 @@
+###### Class androidx.work.impl.utils.futures.AbstractFuture (androidx.work.impl.utils.futures.AbstractFuture)
+.class public abstract Landroidx/work/impl/utils/futures/AbstractFuture;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Lgk1;
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$Failure;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$Listener;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;,
+        Landroidx/work/impl/utils/futures/AbstractFuture$SynchronizedHelper;
+    }
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<V:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lgk1;"
+    }
+.end annotation
+
+
+# static fields
+.field static final ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+.field static final GENERATE_CANCELLATION_CAUSES:Z
+
+.field private static final NULL:Ljava/lang/Object;
+
+.field private static final SPIN_THRESHOLD_NANOS:J = 0x3e8L
+
+.field private static final log:Ljava/util/logging/Logger;
+
+
+# instance fields
+.field volatile listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+.field volatile value:Ljava/lang/Object;
+
+.field volatile waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 8
+
+    .line 1
+    const-string v0, "guava.concurrent.generate_cancellation_cause"
+
+    .line 2
+    .line 3
+    const-string v1, "false"
+
+    .line 4
+    .line 5
+    invoke-static {v0, v1}, Ljava/lang/System;->getProperty(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 6
+    .line 7
+    .line 8
+    move-result-object v0
+
+    .line 9
+    invoke-static {v0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z
+
+    .line 10
+    .line 11
+    .line 12
+    move-result v0
+
+    .line 13
+    sput-boolean v0, Landroidx/work/impl/utils/futures/AbstractFuture;->GENERATE_CANCELLATION_CAUSES:Z
+
+    .line 14
+    .line 15
+    const-class v0, Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 16
+    .line 17
+    invoke-virtual {v0}, Ljava/lang/Class;->getName()Ljava/lang/String;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v1
+
+    .line 21
+    invoke-static {v1}, Ljava/util/logging/Logger;->getLogger(Ljava/lang/String;)Ljava/util/logging/Logger;
+
+    .line 22
+    .line 23
+    .line 24
+    move-result-object v1
+
+    .line 25
+    sput-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->log:Ljava/util/logging/Logger;
+
+    .line 26
+    .line 27
+    :try_start_1a
+    new-instance v2, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;
+
+    .line 28
+    .line 29
+    const-class v1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 30
+    .line 31
+    const-class v3, Ljava/lang/Thread;
+
+    .line 32
+    .line 33
+    const-string v4, "thread"
+
+    .line 34
+    .line 35
+    invoke-static {v1, v3, v4}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 36
+    .line 37
+    .line 38
+    move-result-object v3
+
+    .line 39
+    const-string v4, "next"
+
+    .line 40
+    .line 41
+    invoke-static {v1, v1, v4}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 42
+    .line 43
+    .line 44
+    move-result-object v4
+
+    .line 45
+    const-string v5, "waiters"
+
+    .line 46
+    .line 47
+    invoke-static {v0, v1, v5}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 48
+    .line 49
+    .line 50
+    move-result-object v5
+
+    .line 51
+    const-class v1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 52
+    .line 53
+    const-string v6, "listeners"
+
+    .line 54
+    .line 55
+    invoke-static {v0, v1, v6}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 56
+    .line 57
+    .line 58
+    move-result-object v6
+
+    .line 59
+    const-class v1, Ljava/lang/Object;
+
+    .line 60
+    .line 61
+    const-string v7, "value"
+
+    .line 62
+    .line 63
+    invoke-static {v0, v1, v7}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->newUpdater(Ljava/lang/Class;Ljava/lang/Class;Ljava/lang/String;)Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 64
+    .line 65
+    .line 66
+    move-result-object v7
+
+    .line 67
+    invoke-direct/range {v2 .. v7}, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;-><init>(Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;)V
+    :try_end_45
+    .catchall {:try_start_1a .. :try_end_45} :catchall_47
+
+    .line 68
+    .line 69
+    .line 70
+    const/4 v0, 0x0
+
+    .line 71
+    goto :goto_4d
+
+    .line 72
+    :catchall_47
+    move-exception v0
+
+    .line 73
+    new-instance v2, Landroidx/work/impl/utils/futures/AbstractFuture$SynchronizedHelper;
+
+    .line 74
+    .line 75
+    invoke-direct {v2}, Landroidx/work/impl/utils/futures/AbstractFuture$SynchronizedHelper;-><init>()V
+
+    .line 76
+    .line 77
+    .line 78
+    :goto_4d
+    sput-object v2, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 79
+    .line 80
+    if-eqz v0, :cond_5a
+
+    .line 81
+    .line 82
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->log:Ljava/util/logging/Logger;
+
+    .line 83
+    .line 84
+    sget-object v2, Ljava/util/logging/Level;->SEVERE:Ljava/util/logging/Level;
+
+    .line 85
+    .line 86
+    const-string v3, "SafeAtomicHelper is broken!"
+
+    .line 87
+    .line 88
+    invoke-virtual {v1, v2, v3, v0}, Ljava/util/logging/Logger;->log(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 89
+    .line 90
+    .line 91
+    :cond_5a
+    new-instance v0, Ljava/lang/Object;
+
+    .line 92
+    .line 93
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    .line 94
+    .line 95
+    .line 96
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture;->NULL:Ljava/lang/Object;
+
+    .line 97
+    .line 98
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method private addDoneString(Ljava/lang/StringBuilder;)V
+    .registers 5
+
+    .line 1
+    const-string v0, "]"
+
+    .line 2
+    .line 3
+    :try_start_2
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getUninterruptibly(Ljava/util/concurrent/Future;)Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v1
+
+    .line 7
+    const-string v2, "SUCCESS, result=["
+
+    .line 8
+    .line 9
+    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 10
+    .line 11
+    .line 12
+    invoke-direct {p0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture;->userObjectToString(Ljava/lang/Object;)Ljava/lang/String;
+
+    .line 13
+    .line 14
+    .line 15
+    move-result-object p0
+
+    .line 16
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 17
+    .line 18
+    .line 19
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    :try_end_15
+    .catch Ljava/util/concurrent/ExecutionException; {:try_start_2 .. :try_end_15} :catch_18
+    .catch Ljava/util/concurrent/CancellationException; {:try_start_2 .. :try_end_15} :catch_2c
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_15} :catch_16
+
+    .line 20
+    .line 21
+    .line 22
+    return-void
+
+    .line 23
+    :catch_16
+    move-exception p0
+
+    .line 24
+    goto :goto_1a
+
+    .line 25
+    :catch_18
+    move-exception p0
+
+    .line 26
+    goto :goto_32
+
+    .line 27
+    :goto_1a
+    const-string v0, "UNKNOWN, cause=["
+
+    .line 28
+    .line 29
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 30
+    .line 31
+    .line 32
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object p0
+
+    .line 36
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 37
+    .line 38
+    .line 39
+    const-string p0, " thrown from get()]"
+
+    .line 40
+    .line 41
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 42
+    .line 43
+    .line 44
+    goto :goto_41
+
+    .line 45
+    :catch_2c
+    const-string p0, "CANCELLED"
+
+    .line 46
+    .line 47
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 48
+    .line 49
+    .line 50
+    goto :goto_41
+
+    .line 51
+    :goto_32
+    const-string v1, "FAILURE, cause=["
+
+    .line 52
+    .line 53
+    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 54
+    .line 55
+    .line 56
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
+
+    .line 57
+    .line 58
+    .line 59
+    move-result-object p0
+
+    .line 60
+    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 61
+    .line 62
+    .line 63
+    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 64
+    .line 65
+    .line 66
+    :goto_41
+    return-void
+.end method
+
+.method private static cancellationExceptionWithCause(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/util/concurrent/CancellationException;
+    .registers 3
+
+    .line 1
+    new-instance v0, Ljava/util/concurrent/CancellationException;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Ljava/util/concurrent/CancellationException;-><init>(Ljava/lang/String;)V
+
+    .line 4
+    .line 5
+    .line 6
+    invoke-virtual {v0, p1}, Ljava/lang/Throwable;->initCause(Ljava/lang/Throwable;)Ljava/lang/Throwable;
+
+    .line 7
+    .line 8
+    .line 9
+    return-object v0
+.end method
+
+.method public static checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<T:",
+            "Ljava/lang/Object;",
+            ">(TT;)TT;"
+        }
+    .end annotation
+
+    .line 1
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 2
+    .line 3
+    .line 4
+    return-object p0
+.end method
+
+.method private clearListeners(Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+    .registers 5
+
+    .line 1
+    :cond_0
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 2
+    .line 3
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 4
+    .line 5
+    sget-object v2, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 6
+    .line 7
+    invoke-virtual {v1, p0, v0, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casListeners(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Z
+
+    .line 8
+    .line 9
+    .line 10
+    move-result v1
+
+    .line 11
+    if-eqz v1, :cond_0
+
+    .line 12
+    .line 13
+    :goto_c
+    move-object p0, p1
+
+    .line 14
+    move-object p1, v0
+
+    .line 15
+    if-eqz p1, :cond_15
+
+    .line 16
+    .line 17
+    iget-object v0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 18
+    .line 19
+    iput-object p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 20
+    .line 21
+    goto :goto_c
+
+    .line 22
+    :cond_15
+    return-object p0
+.end method
+
+.method public static complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;)V"
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    :goto_1
+    invoke-direct {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->releaseWaiters()V
+
+    .line 3
+    .line 4
+    .line 5
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->afterDone()V
+
+    .line 6
+    .line 7
+    .line 8
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->clearListeners(Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object p0
+
+    .line 12
+    :goto_b
+    if-eqz p0, :cond_33
+
+    .line 13
+    .line 14
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 15
+    .line 16
+    iget-object v1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->task:Ljava/lang/Runnable;
+
+    .line 17
+    .line 18
+    instance-of v2, v1, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 19
+    .line 20
+    if-eqz v2, :cond_2c
+
+    .line 21
+    .line 22
+    check-cast v1, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 23
+    .line 24
+    iget-object p0, v1, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 25
+    .line 26
+    iget-object v2, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 27
+    .line 28
+    if-ne v2, v1, :cond_31
+
+    .line 29
+    .line 30
+    iget-object v2, v1, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->future:Lgk1;
+
+    .line 31
+    .line 32
+    invoke-static {v2}, Landroidx/work/impl/utils/futures/AbstractFuture;->getFutureValue(Lgk1;)Ljava/lang/Object;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object v2
+
+    .line 36
+    sget-object v3, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 37
+    .line 38
+    invoke-virtual {v3, p0, v1, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 39
+    .line 40
+    .line 41
+    move-result v1
+
+    .line 42
+    if-eqz v1, :cond_31
+
+    .line 43
+    .line 44
+    goto :goto_1
+
+    .line 45
+    :cond_2c
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->executor:Ljava/util/concurrent/Executor;
+
+    .line 46
+    .line 47
+    invoke-static {v1, p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->executeListener(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+
+    .line 48
+    .line 49
+    .line 50
+    :cond_31
+    move-object p0, v0
+
+    .line 51
+    goto :goto_b
+
+    .line 52
+    :cond_33
+    return-void
+.end method
+
+.method private static executeListener(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+    .registers 7
+
+    .line 1
+    :try_start_0
+    invoke-interface {p1, p0}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+    :try_end_3
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_3} :catch_4
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+
+    .line 5
+    :catch_4
+    move-exception v0
+
+    .line 6
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->log:Ljava/util/logging/Logger;
+
+    .line 7
+    .line 8
+    sget-object v2, Ljava/util/logging/Level;->SEVERE:Ljava/util/logging/Level;
+
+    .line 9
+    .line 10
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    .line 11
+    .line 12
+    const-string v4, "RuntimeException while executing runnable "
+
+    .line 13
+    .line 14
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 15
+    .line 16
+    .line 17
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 18
+    .line 19
+    .line 20
+    const-string p0, " with executor "
+
+    .line 21
+    .line 22
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 23
+    .line 24
+    .line 25
+    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 26
+    .line 27
+    .line 28
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object p0
+
+    .line 32
+    invoke-virtual {v1, v2, p0, v0}, Ljava/util/logging/Logger;->log(Ljava/util/logging/Level;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 33
+    .line 34
+    .line 35
+    return-void
+.end method
+
+.method private getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/Object;",
+            ")TV;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/util/concurrent/ExecutionException;
+        }
+    .end annotation
+
+    .line 1
+    instance-of p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 2
+    .line 3
+    if-nez p0, :cond_19
+
+    .line 4
+    .line 5
+    instance-of p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 6
+    .line 7
+    if-nez p0, :cond_f
+
+    .line 8
+    .line 9
+    sget-object p0, Landroidx/work/impl/utils/futures/AbstractFuture;->NULL:Ljava/lang/Object;
+
+    .line 10
+    .line 11
+    if-ne p1, p0, :cond_e
+
+    .line 12
+    .line 13
+    const/4 p0, 0x0
+
+    .line 14
+    return-object p0
+
+    .line 15
+    :cond_e
+    return-object p1
+
+    .line 16
+    :cond_f
+    new-instance p0, Ljava/util/concurrent/ExecutionException;
+
+    .line 17
+    .line 18
+    check-cast p1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 19
+    .line 20
+    iget-object p1, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;->exception:Ljava/lang/Throwable;
+
+    .line 21
+    .line 22
+    invoke-direct {p0, p1}, Ljava/util/concurrent/ExecutionException;-><init>(Ljava/lang/Throwable;)V
+
+    .line 23
+    .line 24
+    .line 25
+    throw p0
+
+    .line 26
+    :cond_19
+    check-cast p1, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 27
+    .line 28
+    iget-object p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->cause:Ljava/lang/Throwable;
+
+    .line 29
+    .line 30
+    const-string p1, "Task was cancelled."
+
+    .line 31
+    .line 32
+    invoke-static {p1, p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->cancellationExceptionWithCause(Ljava/lang/String;Ljava/lang/Throwable;)Ljava/util/concurrent/CancellationException;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object p0
+
+    .line 36
+    throw p0
+.end method
+
+.method public static getFutureValue(Lgk1;)Ljava/lang/Object;
+    .registers 6
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lgk1;",
+            ")",
+            "Ljava/lang/Object;"
+        }
+    .end annotation
+
+    .line 1
+    instance-of v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    if-eqz v0, :cond_23
+
+    .line 5
+    .line 6
+    check-cast p0, Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 7
+    .line 8
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 9
+    .line 10
+    instance-of v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 11
+    .line 12
+    if-eqz v0, :cond_22
+
+    .line 13
+    .line 14
+    move-object v0, p0
+
+    .line 15
+    check-cast v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 16
+    .line 17
+    iget-boolean v2, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->wasInterrupted:Z
+
+    .line 18
+    .line 19
+    if-eqz v2, :cond_22
+
+    .line 20
+    .line 21
+    iget-object p0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->cause:Ljava/lang/Throwable;
+
+    .line 22
+    .line 23
+    if-eqz p0, :cond_20
+
+    .line 24
+    .line 25
+    new-instance p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 26
+    .line 27
+    iget-object v0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->cause:Ljava/lang/Throwable;
+
+    .line 28
+    .line 29
+    invoke-direct {p0, v1, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;-><init>(ZLjava/lang/Throwable;)V
+
+    .line 30
+    .line 31
+    .line 32
+    return-object p0
+
+    .line 33
+    :cond_20
+    sget-object p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 34
+    .line 35
+    :cond_22
+    return-object p0
+
+    .line 36
+    :cond_23
+    invoke-interface {p0}, Ljava/util/concurrent/Future;->isCancelled()Z
+
+    .line 37
+    .line 38
+    .line 39
+    move-result v0
+
+    .line 40
+    sget-boolean v2, Landroidx/work/impl/utils/futures/AbstractFuture;->GENERATE_CANCELLATION_CAUSES:Z
+
+    .line 41
+    .line 42
+    xor-int/lit8 v2, v2, 0x1
+
+    .line 43
+    .line 44
+    and-int/2addr v2, v0
+
+    .line 45
+    if-eqz v2, :cond_31
+
+    .line 46
+    .line 47
+    sget-object p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 48
+    .line 49
+    return-object p0
+
+    .line 50
+    :cond_31
+    :try_start_31
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getUninterruptibly(Ljava/util/concurrent/Future;)Ljava/lang/Object;
+
+    .line 51
+    .line 52
+    .line 53
+    move-result-object v2
+
+    .line 54
+    if-nez v2, :cond_3c
+
+    .line 55
+    .line 56
+    sget-object p0, Landroidx/work/impl/utils/futures/AbstractFuture;->NULL:Ljava/lang/Object;
+    :try_end_39
+    .catch Ljava/util/concurrent/ExecutionException; {:try_start_31 .. :try_end_39} :catch_65
+    .catch Ljava/util/concurrent/CancellationException; {:try_start_31 .. :try_end_39} :catch_3a
+    .catchall {:try_start_31 .. :try_end_39} :catchall_3d
+
+    .line 57
+    .line 58
+    return-object p0
+
+    .line 59
+    :catch_3a
+    move-exception v2
+
+    .line 60
+    goto :goto_44
+
+    .line 61
+    :cond_3c
+    return-object v2
+
+    .line 62
+    :catchall_3d
+    move-exception p0
+
+    .line 63
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 64
+    .line 65
+    invoke-direct {v0, p0}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+
+    .line 66
+    .line 67
+    .line 68
+    return-object v0
+
+    .line 69
+    :goto_44
+    if-nez v0, :cond_5f
+
+    .line 70
+    .line 71
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 72
+    .line 73
+    new-instance v1, Ljava/lang/IllegalArgumentException;
+
+    .line 74
+    .line 75
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    .line 76
+    .line 77
+    const-string v4, "get() threw CancellationException, despite reporting isCancelled() == false: "
+
+    .line 78
+    .line 79
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 80
+    .line 81
+    .line 82
+    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 83
+    .line 84
+    .line 85
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 86
+    .line 87
+    .line 88
+    move-result-object p0
+
+    .line 89
+    invoke-direct {v1, p0, v2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 90
+    .line 91
+    .line 92
+    invoke-direct {v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+
+    .line 93
+    .line 94
+    .line 95
+    return-object v0
+
+    .line 96
+    :cond_5f
+    new-instance p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 97
+    .line 98
+    invoke-direct {p0, v1, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;-><init>(ZLjava/lang/Throwable;)V
+
+    .line 99
+    .line 100
+    .line 101
+    return-object p0
+
+    .line 102
+    :catch_65
+    move-exception p0
+
+    .line 103
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 104
+    .line 105
+    invoke-virtual {p0}, Ljava/lang/Throwable;->getCause()Ljava/lang/Throwable;
+
+    .line 106
+    .line 107
+    .line 108
+    move-result-object p0
+
+    .line 109
+    invoke-direct {v0, p0}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+
+    .line 110
+    .line 111
+    .line 112
+    return-object v0
+.end method
+
+.method private static getUninterruptibly(Ljava/util/concurrent/Future;)Ljava/lang/Object;
+    .registers 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "<V:",
+            "Ljava/lang/Object;",
+            ">(",
+            "Ljava/util/concurrent/Future<",
+            "TV;>;)TV;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/util/concurrent/ExecutionException;
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    :goto_1
+    :try_start_1
+    invoke-interface {p0}, Ljava/util/concurrent/Future;->get()Ljava/lang/Object;
+
+    .line 3
+    .line 4
+    .line 5
+    move-result-object p0
+    :try_end_5
+    .catch Ljava/lang/InterruptedException; {:try_start_1 .. :try_end_5} :catch_1a
+    .catchall {:try_start_1 .. :try_end_5} :catchall_f
+
+    .line 6
+    if-eqz v0, :cond_e
+
+    .line 7
+    .line 8
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object v0
+
+    .line 12
+    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
+
+    .line 13
+    .line 14
+    .line 15
+    :cond_e
+    return-object p0
+
+    .line 16
+    :catchall_f
+    move-exception p0
+
+    .line 17
+    if-eqz v0, :cond_19
+
+    .line 18
+    .line 19
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v0
+
+    .line 23
+    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
+
+    .line 24
+    .line 25
+    .line 26
+    :cond_19
+    throw p0
+
+    .line 27
+    :catch_1a
+    const/4 v0, 0x1
+
+    .line 28
+    goto :goto_1
+.end method
+
+.method private releaseWaiters()V
+    .registers 4
+
+    .line 1
+    :cond_0
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 2
+    .line 3
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 4
+    .line 5
+    sget-object v2, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 6
+    .line 7
+    invoke-virtual {v1, p0, v0, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+
+    .line 8
+    .line 9
+    .line 10
+    move-result v1
+
+    .line 11
+    if-eqz v1, :cond_0
+
+    .line 12
+    .line 13
+    :goto_c
+    if-eqz v0, :cond_14
+
+    .line 14
+    .line 15
+    invoke-virtual {v0}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->unpark()V
+
+    .line 16
+    .line 17
+    .line 18
+    iget-object v0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 19
+    .line 20
+    goto :goto_c
+
+    .line 21
+    :cond_14
+    return-void
+.end method
+
+.method private removeWaiter(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+    .registers 6
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iput-object v0, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 3
+    .line 4
+    :goto_3
+    iget-object p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 5
+    .line 6
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 7
+    .line 8
+    if-ne p1, v1, :cond_a
+
+    .line 9
+    .line 10
+    goto :goto_29
+
+    .line 11
+    :cond_a
+    move-object v1, v0
+
+    .line 12
+    :goto_b
+    if-eqz p1, :cond_29
+
+    .line 13
+    .line 14
+    iget-object v2, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 15
+    .line 16
+    iget-object v3, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 17
+    .line 18
+    if-eqz v3, :cond_15
+
+    .line 19
+    .line 20
+    move-object v1, p1
+
+    .line 21
+    goto :goto_27
+
+    .line 22
+    :cond_15
+    if-eqz v1, :cond_1e
+
+    .line 23
+    .line 24
+    iput-object v2, v1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 25
+    .line 26
+    iget-object p1, v1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 27
+    .line 28
+    if-nez p1, :cond_27
+
+    .line 29
+    .line 30
+    goto :goto_3
+
+    .line 31
+    :cond_1e
+    sget-object v3, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 32
+    .line 33
+    invoke-virtual {v3, p0, p1, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+
+    .line 34
+    .line 35
+    .line 36
+    move-result p1
+
+    .line 37
+    if-nez p1, :cond_27
+
+    .line 38
+    .line 39
+    goto :goto_3
+
+    .line 40
+    :cond_27
+    :goto_27
+    move-object p1, v2
+
+    .line 41
+    goto :goto_b
+
+    .line 42
+    :cond_29
+    :goto_29
+    return-void
+.end method
+
+.method private userObjectToString(Ljava/lang/Object;)Ljava/lang/String;
+    .registers 2
+
+    .line 1
+    if-ne p1, p0, :cond_5
+
+    .line 2
+    .line 3
+    const-string p0, "this future"
+
+    .line 4
+    .line 5
+    return-object p0
+
+    .line 6
+    :cond_5
+    invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object p0
+
+    .line 10
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public final addListener(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+    .registers 6
+
+    .line 1
+    invoke-static {p1}, Landroidx/work/impl/utils/futures/AbstractFuture;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-static {p2}, Landroidx/work/impl/utils/futures/AbstractFuture;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 5
+    .line 6
+    .line 7
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 8
+    .line 9
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 10
+    .line 11
+    if-eq v0, v1, :cond_22
+
+    .line 12
+    .line 13
+    new-instance v1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 14
+    .line 15
+    invoke-direct {v1, p1, p2}, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;-><init>(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+
+    .line 16
+    .line 17
+    .line 18
+    :cond_11
+    iput-object v0, v1, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 19
+    .line 20
+    sget-object v2, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 21
+    .line 22
+    invoke-virtual {v2, p0, v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casListeners(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Z
+
+    .line 23
+    .line 24
+    .line 25
+    move-result v0
+
+    .line 26
+    if-eqz v0, :cond_1c
+
+    .line 27
+    .line 28
+    return-void
+
+    .line 29
+    :cond_1c
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 30
+    .line 31
+    sget-object v2, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 32
+    .line 33
+    if-ne v0, v2, :cond_11
+
+    .line 34
+    .line 35
+    :cond_22
+    invoke-static {p1, p2}, Landroidx/work/impl/utils/futures/AbstractFuture;->executeListener(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+
+    .line 36
+    .line 37
+    .line 38
+    return-void
+.end method
+
+.method public afterDone()V
+    .registers 1
+
+    .line 1
+    return-void
+.end method
+
+.method public final cancel(Z)Z
+    .registers 8
+
+    .line 1
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x1
+
+    .line 4
+    const/4 v2, 0x0
+
+    .line 5
+    if-nez v0, :cond_8
+
+    .line 6
+    .line 7
+    move v3, v1
+
+    .line 8
+    goto :goto_9
+
+    .line 9
+    :cond_8
+    move v3, v2
+
+    .line 10
+    :goto_9
+    instance-of v4, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 11
+    .line 12
+    or-int/2addr v3, v4
+
+    .line 13
+    if-eqz v3, :cond_5e
+
+    .line 14
+    .line 15
+    sget-boolean v3, Landroidx/work/impl/utils/futures/AbstractFuture;->GENERATE_CANCELLATION_CAUSES:Z
+
+    .line 16
+    .line 17
+    if-eqz v3, :cond_1f
+
+    .line 18
+    .line 19
+    new-instance v3, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 20
+    .line 21
+    new-instance v4, Ljava/util/concurrent/CancellationException;
+
+    .line 22
+    .line 23
+    const-string v5, "Future.cancel() was called."
+
+    .line 24
+    .line 25
+    invoke-direct {v4, v5}, Ljava/util/concurrent/CancellationException;-><init>(Ljava/lang/String;)V
+
+    .line 26
+    .line 27
+    .line 28
+    invoke-direct {v3, p1, v4}, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;-><init>(ZLjava/lang/Throwable;)V
+
+    .line 29
+    .line 30
+    .line 31
+    goto :goto_26
+
+    .line 32
+    :cond_1f
+    if-eqz p1, :cond_24
+
+    .line 33
+    .line 34
+    sget-object v3, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_INTERRUPTED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 35
+    .line 36
+    goto :goto_26
+
+    .line 37
+    :cond_24
+    sget-object v3, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 38
+    .line 39
+    :goto_26
+    move v4, v2
+
+    .line 40
+    :cond_27
+    :goto_27
+    sget-object v5, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 41
+    .line 42
+    invoke-virtual {v5, p0, v0, v3}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 43
+    .line 44
+    .line 45
+    move-result v5
+
+    .line 46
+    if-eqz v5, :cond_57
+
+    .line 47
+    .line 48
+    if-eqz p1, :cond_34
+
+    .line 49
+    .line 50
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->interruptTask()V
+
+    .line 51
+    .line 52
+    .line 53
+    :cond_34
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+
+    .line 54
+    .line 55
+    .line 56
+    instance-of p0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 57
+    .line 58
+    if-eqz p0, :cond_56
+
+    .line 59
+    .line 60
+    check-cast v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 61
+    .line 62
+    iget-object p0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->future:Lgk1;
+
+    .line 63
+    .line 64
+    instance-of v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 65
+    .line 66
+    if-eqz v0, :cond_53
+
+    .line 67
+    .line 68
+    check-cast p0, Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 69
+    .line 70
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 71
+    .line 72
+    if-nez v0, :cond_4b
+
+    .line 73
+    .line 74
+    move v4, v1
+
+    .line 75
+    goto :goto_4c
+
+    .line 76
+    :cond_4b
+    move v4, v2
+
+    .line 77
+    :goto_4c
+    instance-of v5, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 78
+    .line 79
+    or-int/2addr v4, v5
+
+    .line 80
+    if-eqz v4, :cond_56
+
+    .line 81
+    .line 82
+    move v4, v1
+
+    .line 83
+    goto :goto_27
+
+    .line 84
+    :cond_53
+    invoke-interface {p0, p1}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    .line 85
+    .line 86
+    .line 87
+    :cond_56
+    return v1
+
+    .line 88
+    :cond_57
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 89
+    .line 90
+    instance-of v5, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 91
+    .line 92
+    if-nez v5, :cond_27
+
+    .line 93
+    .line 94
+    return v4
+
+    .line 95
+    :cond_5e
+    return v2
+.end method
+
+.method public final get()Ljava/lang/Object;
+    .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TV;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/InterruptedException;,
+            Ljava/util/concurrent/ExecutionException;
+        }
+    .end annotation
+
+    .line 346
+    invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+
+    move-result v0
+
+    if-nez v0, :cond_61
+
+    .line 347
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    if-eqz v0, :cond_e
+
+    move v3, v2
+
+    goto :goto_f
+
+    :cond_e
+    move v3, v1
+
+    .line 348
+    :goto_f
+    instance-of v4, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    xor-int/2addr v4, v2
+
+    and-int/2addr v3, v4
+
+    if-eqz v3, :cond_1a
+
+    .line 349
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 350
+    :cond_1a
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 351
+    sget-object v3, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    if-eq v0, v3, :cond_5a
+
+    .line 352
+    new-instance v3, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    invoke-direct {v3}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;-><init>()V
+
+    .line 353
+    :cond_25
+    invoke-virtual {v3, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->setNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 354
+    sget-object v4, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    invoke-virtual {v4, p0, v0, v3}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_54
+
+    .line 355
+    :cond_30
+    invoke-static {p0}, Ljava/util/concurrent/locks/LockSupport;->park(Ljava/lang/Object;)V
+
+    .line 356
+    invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4b
+
+    .line 357
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    if-eqz v0, :cond_3f
+
+    move v4, v2
+
+    goto :goto_40
+
+    :cond_3f
+    move v4, v1
+
+    .line 358
+    :goto_40
+    instance-of v5, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    xor-int/2addr v5, v2
+
+    and-int/2addr v4, v5
+
+    if-eqz v4, :cond_30
+
+    .line 359
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 360
+    :cond_4b
+    invoke-direct {p0, v3}, Landroidx/work/impl/utils/futures/AbstractFuture;->removeWaiter(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 361
+    new-instance p0, Ljava/lang/InterruptedException;
+
+    invoke-direct {p0}, Ljava/lang/InterruptedException;-><init>()V
+
+    throw p0
+
+    .line 362
+    :cond_54
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 363
+    sget-object v4, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    if-ne v0, v4, :cond_25
+
+    .line 364
+    :cond_5a
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+
+    .line 365
+    :cond_61
+    new-instance p0, Ljava/lang/InterruptedException;
+
+    invoke-direct {p0}, Ljava/lang/InterruptedException;-><init>()V
+
+    throw p0
+.end method
+
+.method public final get(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+    .registers 23
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(J",
+            "Ljava/util/concurrent/TimeUnit;",
+            ")TV;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/InterruptedException;,
+            Ljava/util/concurrent/TimeoutException;,
+            Ljava/util/concurrent/ExecutionException;
+        }
+    .end annotation
+
+    .line 1
+    move-object/from16 v0, p0
+
+    .line 2
+    .line 3
+    move-wide/from16 v1, p1
+
+    .line 4
+    .line 5
+    move-object/from16 v3, p3
+
+    .line 6
+    .line 7
+    invoke-virtual {v3, v1, v2}, Ljava/util/concurrent/TimeUnit;->toNanos(J)J
+
+    .line 8
+    .line 9
+    .line 10
+    move-result-wide v4
+
+    .line 11
+    invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+
+    .line 12
+    .line 13
+    .line 14
+    move-result v6
+
+    .line 15
+    if-nez v6, :cond_153
+
+    .line 16
+    .line 17
+    iget-object v6, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    const/4 v8, 0x1
+
+    .line 20
+    if-eqz v6, :cond_17
+
+    .line 21
+    .line 22
+    move v9, v8
+
+    .line 23
+    goto :goto_18
+
+    .line 24
+    :cond_17
+    const/4 v9, 0x0
+
+    .line 25
+    :goto_18
+    instance-of v10, v6, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 26
+    .line 27
+    xor-int/2addr v10, v8
+
+    .line 28
+    and-int/2addr v9, v10
+
+    .line 29
+    if-eqz v9, :cond_23
+
+    .line 30
+    .line 31
+    invoke-direct {v0, v6}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 32
+    .line 33
+    .line 34
+    move-result-object v0
+
+    .line 35
+    return-object v0
+
+    .line 36
+    :cond_23
+    const-wide/16 v9, 0x0
+
+    .line 37
+    .line 38
+    cmp-long v6, v4, v9
+
+    .line 39
+    .line 40
+    if-lez v6, :cond_2f
+
+    .line 41
+    .line 42
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    .line 43
+    .line 44
+    .line 45
+    move-result-wide v11
+
+    .line 46
+    add-long/2addr v11, v4
+
+    .line 47
+    goto :goto_30
+
+    .line 48
+    :cond_2f
+    move-wide v11, v9
+
+    .line 49
+    :goto_30
+    const-wide/16 v13, 0x3e8
+
+    .line 50
+    .line 51
+    cmp-long v6, v4, v13
+
+    .line 52
+    .line 53
+    if-ltz v6, :cond_8b
+
+    .line 54
+    .line 55
+    iget-object v6, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 56
+    .line 57
+    sget-object v15, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 58
+    .line 59
+    if-eq v6, v15, :cond_84
+
+    .line 60
+    .line 61
+    new-instance v15, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 62
+    .line 63
+    invoke-direct {v15}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;-><init>()V
+
+    .line 64
+    .line 65
+    .line 66
+    :cond_41
+    invoke-virtual {v15, v6}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->setNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 67
+    .line 68
+    .line 69
+    sget-object v7, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 70
+    .line 71
+    invoke-virtual {v7, v0, v6, v15}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+
+    .line 72
+    .line 73
+    .line 74
+    move-result v6
+
+    .line 75
+    if-eqz v6, :cond_7e
+
+    .line 76
+    .line 77
+    :cond_4c
+    invoke-static {v0, v4, v5}, Ljava/util/concurrent/locks/LockSupport;->parkNanos(Ljava/lang/Object;J)V
+
+    .line 78
+    .line 79
+    .line 80
+    invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+
+    .line 81
+    .line 82
+    .line 83
+    move-result v4
+
+    .line 84
+    if-nez v4, :cond_75
+
+    .line 85
+    .line 86
+    iget-object v4, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 87
+    .line 88
+    if-eqz v4, :cond_5b
+
+    .line 89
+    .line 90
+    move v5, v8
+
+    .line 91
+    goto :goto_5c
+
+    .line 92
+    :cond_5b
+    const/4 v5, 0x0
+
+    .line 93
+    :goto_5c
+    instance-of v6, v4, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 94
+    .line 95
+    xor-int/2addr v6, v8
+
+    .line 96
+    and-int/2addr v5, v6
+
+    .line 97
+    if-eqz v5, :cond_67
+
+    .line 98
+    .line 99
+    invoke-direct {v0, v4}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 100
+    .line 101
+    .line 102
+    move-result-object v0
+
+    .line 103
+    return-object v0
+
+    .line 104
+    :cond_67
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    .line 105
+    .line 106
+    .line 107
+    move-result-wide v4
+
+    .line 108
+    sub-long v4, v11, v4
+
+    .line 109
+    .line 110
+    cmp-long v6, v4, v13
+
+    .line 111
+    .line 112
+    if-gez v6, :cond_4c
+
+    .line 113
+    .line 114
+    invoke-direct {v0, v15}, Landroidx/work/impl/utils/futures/AbstractFuture;->removeWaiter(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 115
+    .line 116
+    .line 117
+    goto :goto_8b
+
+    .line 118
+    :cond_75
+    invoke-direct {v0, v15}, Landroidx/work/impl/utils/futures/AbstractFuture;->removeWaiter(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 119
+    .line 120
+    .line 121
+    new-instance v0, Ljava/lang/InterruptedException;
+
+    .line 122
+    .line 123
+    invoke-direct {v0}, Ljava/lang/InterruptedException;-><init>()V
+
+    .line 124
+    .line 125
+    .line 126
+    throw v0
+
+    .line 127
+    :cond_7e
+    iget-object v6, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 128
+    .line 129
+    sget-object v7, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 130
+    .line 131
+    if-ne v6, v7, :cond_41
+
+    .line 132
+    .line 133
+    :cond_84
+    iget-object v1, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 134
+    .line 135
+    invoke-direct {v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 136
+    .line 137
+    .line 138
+    move-result-object v0
+
+    .line 139
+    return-object v0
+
+    .line 140
+    :cond_8b
+    :goto_8b
+    cmp-long v6, v4, v9
+
+    .line 141
+    .line 142
+    if-lez v6, :cond_b4
+
+    .line 143
+    .line 144
+    iget-object v4, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 145
+    .line 146
+    if-eqz v4, :cond_95
+
+    .line 147
+    .line 148
+    move v5, v8
+
+    .line 149
+    goto :goto_96
+
+    .line 150
+    :cond_95
+    const/4 v5, 0x0
+
+    .line 151
+    :goto_96
+    instance-of v6, v4, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 152
+    .line 153
+    xor-int/2addr v6, v8
+
+    .line 154
+    and-int/2addr v5, v6
+
+    .line 155
+    if-eqz v5, :cond_a1
+
+    .line 156
+    .line 157
+    invoke-direct {v0, v4}, Landroidx/work/impl/utils/futures/AbstractFuture;->getDoneValue(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 158
+    .line 159
+    .line 160
+    move-result-object v0
+
+    .line 161
+    return-object v0
+
+    .line 162
+    :cond_a1
+    invoke-static {}, Ljava/lang/Thread;->interrupted()Z
+
+    .line 163
+    .line 164
+    .line 165
+    move-result v4
+
+    .line 166
+    if-nez v4, :cond_ae
+
+    .line 167
+    .line 168
+    invoke-static {}, Ljava/lang/System;->nanoTime()J
+
+    .line 169
+    .line 170
+    .line 171
+    move-result-wide v4
+
+    .line 172
+    sub-long v4, v11, v4
+
+    .line 173
+    .line 174
+    goto :goto_8b
+
+    .line 175
+    :cond_ae
+    new-instance v0, Ljava/lang/InterruptedException;
+
+    .line 176
+    .line 177
+    invoke-direct {v0}, Ljava/lang/InterruptedException;-><init>()V
+
+    .line 178
+    .line 179
+    .line 180
+    throw v0
+
+    .line 181
+    :cond_b4
+    invoke-virtual {v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->toString()Ljava/lang/String;
+
+    .line 182
+    .line 183
+    .line 184
+    move-result-object v6
+
+    .line 185
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    .line 186
+    .line 187
+    .line 188
+    move-result-object v7
+
+    .line 189
+    sget-object v11, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    .line 190
+    .line 191
+    invoke-virtual {v7, v11}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    .line 192
+    .line 193
+    .line 194
+    move-result-object v7
+
+    .line 195
+    new-instance v12, Ljava/lang/StringBuilder;
+
+    .line 196
+    .line 197
+    const-string v15, "Waited "
+
+    .line 198
+    .line 199
+    invoke-direct {v12, v15}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 200
+    .line 201
+    .line 202
+    invoke-virtual {v12, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 203
+    .line 204
+    .line 205
+    const-string v1, " "
+
+    .line 206
+    .line 207
+    invoke-virtual {v12, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 208
+    .line 209
+    .line 210
+    invoke-virtual {v3}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    .line 211
+    .line 212
+    .line 213
+    move-result-object v2
+
+    .line 214
+    invoke-virtual {v2, v11}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    .line 215
+    .line 216
+    .line 217
+    move-result-object v2
+
+    .line 218
+    invoke-virtual {v12, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 219
+    .line 220
+    .line 221
+    invoke-virtual {v12}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 222
+    .line 223
+    .line 224
+    move-result-object v2
+
+    .line 225
+    add-long v11, v4, v13
+
+    .line 226
+    .line 227
+    cmp-long v11, v11, v9
+
+    .line 228
+    .line 229
+    if-gez v11, :cond_135
+
+    .line 230
+    .line 231
+    const-string v11, " (plus "
+
+    .line 232
+    .line 233
+    invoke-virtual {v2, v11}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 234
+    .line 235
+    .line 236
+    move-result-object v2
+
+    .line 237
+    neg-long v4, v4
+
+    .line 238
+    sget-object v11, Ljava/util/concurrent/TimeUnit;->NANOSECONDS:Ljava/util/concurrent/TimeUnit;
+
+    .line 239
+    .line 240
+    invoke-virtual {v3, v4, v5, v11}, Ljava/util/concurrent/TimeUnit;->convert(JLjava/util/concurrent/TimeUnit;)J
+
+    .line 241
+    .line 242
+    .line 243
+    move-result-wide v11
+
+    .line 244
+    invoke-virtual {v3, v11, v12}, Ljava/util/concurrent/TimeUnit;->toNanos(J)J
+
+    .line 245
+    .line 246
+    .line 247
+    move-result-wide v17
+
+    .line 248
+    sub-long v4, v4, v17
+
+    .line 249
+    .line 250
+    cmp-long v3, v11, v9
+
+    .line 251
+    .line 252
+    if-eqz v3, :cond_105
+
+    .line 253
+    .line 254
+    cmp-long v9, v4, v13
+
+    .line 255
+    .line 256
+    if-lez v9, :cond_102
+
+    .line 257
+    .line 258
+    goto :goto_105
+
+    .line 259
+    :cond_102
+    const/16 v16, 0x0
+
+    .line 260
+    .line 261
+    goto :goto_107
+
+    .line 262
+    :cond_105
+    :goto_105
+    move/from16 v16, v8
+
+    .line 263
+    .line 264
+    :goto_107
+    if-lez v3, :cond_127
+
+    .line 265
+    .line 266
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    .line 267
+    .line 268
+    invoke-direct {v3, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 269
+    .line 270
+    .line 271
+    invoke-virtual {v3, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 272
+    .line 273
+    .line 274
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 275
+    .line 276
+    .line 277
+    invoke-virtual {v3, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 278
+    .line 279
+    .line 280
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 281
+    .line 282
+    .line 283
+    move-result-object v2
+
+    .line 284
+    if-eqz v16, :cond_123
+
+    .line 285
+    .line 286
+    const-string v3, ","
+
+    .line 287
+    .line 288
+    invoke-virtual {v2, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 289
+    .line 290
+    .line 291
+    move-result-object v2
+
+    .line 292
+    :cond_123
+    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 293
+    .line 294
+    .line 295
+    move-result-object v2
+
+    .line 296
+    :cond_127
+    if-eqz v16, :cond_12f
+
+    .line 297
+    .line 298
+    const-string v1, " nanoseconds "
+
+    .line 299
+    .line 300
+    invoke-static {v4, v5, v2, v1}, Lum1;->C(JLjava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 301
+    .line 302
+    .line 303
+    move-result-object v2
+
+    .line 304
+    :cond_12f
+    const-string v1, "delay)"
+
+    .line 305
+    .line 306
+    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 307
+    .line 308
+    .line 309
+    move-result-object v2
+
+    .line 310
+    :cond_135
+    invoke-virtual {v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->isDone()Z
+
+    .line 311
+    .line 312
+    .line 313
+    move-result v0
+
+    .line 314
+    if-eqz v0, :cond_147
+
+    .line 315
+    .line 316
+    new-instance v0, Ljava/util/concurrent/TimeoutException;
+
+    .line 317
+    .line 318
+    const-string v1, " but future completed as timeout expired"
+
+    .line 319
+    .line 320
+    invoke-virtual {v2, v1}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
+
+    .line 321
+    .line 322
+    .line 323
+    move-result-object v1
+
+    .line 324
+    invoke-direct {v0, v1}, Ljava/util/concurrent/TimeoutException;-><init>(Ljava/lang/String;)V
+
+    .line 325
+    .line 326
+    .line 327
+    throw v0
+
+    .line 328
+    :cond_147
+    new-instance v0, Ljava/util/concurrent/TimeoutException;
+
+    .line 329
+    .line 330
+    const-string v1, " for "
+
+    .line 331
+    .line 332
+    invoke-static {v2, v1, v6}, Lrg3;->q(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 333
+    .line 334
+    .line 335
+    move-result-object v1
+
+    .line 336
+    invoke-direct {v0, v1}, Ljava/util/concurrent/TimeoutException;-><init>(Ljava/lang/String;)V
+
+    .line 337
+    .line 338
+    .line 339
+    throw v0
+
+    .line 340
+    :cond_153
+    new-instance v0, Ljava/lang/InterruptedException;
+
+    .line 341
+    .line 342
+    invoke-direct {v0}, Ljava/lang/InterruptedException;-><init>()V
+
+    .line 343
+    .line 344
+    .line 345
+    throw v0
+.end method
+
+.method public interruptTask()V
+    .registers 1
+
+    .line 1
+    return-void
+.end method
+
+.method public final isCancelled()Z
+    .registers 1
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    instance-of p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 4
+    .line 5
+    return p0
+.end method
+
+.method public final isDone()Z
+    .registers 3
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    const/4 v0, 0x1
+
+    .line 4
+    if-eqz p0, :cond_7
+
+    .line 5
+    .line 6
+    move v1, v0
+
+    .line 7
+    goto :goto_8
+
+    .line 8
+    :cond_7
+    const/4 v1, 0x0
+
+    .line 9
+    :goto_8
+    instance-of p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 10
+    .line 11
+    xor-int/2addr p0, v0
+
+    .line 12
+    and-int/2addr p0, v1
+
+    .line 13
+    return p0
+.end method
+
+.method public final maybePropagateCancellationTo(Ljava/util/concurrent/Future;)V
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/concurrent/Future<",
+            "*>;)V"
+        }
+    .end annotation
+
+    .line 1
+    if-eqz p1, :cond_4
+
+    .line 2
+    .line 3
+    const/4 v0, 0x1
+
+    .line 4
+    goto :goto_5
+
+    .line 5
+    :cond_4
+    const/4 v0, 0x0
+
+    .line 6
+    :goto_5
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->isCancelled()Z
+
+    .line 7
+    .line 8
+    .line 9
+    move-result v1
+
+    .line 10
+    and-int/2addr v0, v1
+
+    .line 11
+    if-eqz v0, :cond_13
+
+    .line 12
+    .line 13
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->wasInterrupted()Z
+
+    .line 14
+    .line 15
+    .line 16
+    move-result p0
+
+    .line 17
+    invoke-interface {p1, p0}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    .line 18
+    .line 19
+    .line 20
+    :cond_13
+    return-void
+.end method
+
+.method public pendingToString()Ljava/lang/String;
+    .registers 4
+
+    .line 1
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    instance-of v1, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 4
+    .line 5
+    if-eqz v1, :cond_1c
+
+    .line 6
+    .line 7
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    .line 8
+    .line 9
+    const-string v2, "setFuture=["
+
+    .line 10
+    .line 11
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 12
+    .line 13
+    .line 14
+    check-cast v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 15
+    .line 16
+    iget-object v0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->future:Lgk1;
+
+    .line 17
+    .line 18
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->userObjectToString(Ljava/lang/Object;)Ljava/lang/String;
+
+    .line 19
+    .line 20
+    .line 21
+    move-result-object p0
+
+    .line 22
+    const-string v0, "]"
+
+    .line 23
+    .line 24
+    invoke-static {v1, p0, v0}, Laj2;->r(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object p0
+
+    .line 28
+    return-object p0
+
+    .line 29
+    :cond_1c
+    instance-of v0, p0, Ljava/util/concurrent/ScheduledFuture;
+
+    .line 30
+    .line 31
+    if-eqz v0, :cond_3c
+
+    .line 32
+    .line 33
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 34
+    .line 35
+    const-string v1, "remaining delay=["
+
+    .line 36
+    .line 37
+    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 38
+    .line 39
+    .line 40
+    check-cast p0, Ljava/util/concurrent/ScheduledFuture;
+
+    .line 41
+    .line 42
+    sget-object v1, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+
+    .line 43
+    .line 44
+    invoke-interface {p0, v1}, Ljava/util/concurrent/Delayed;->getDelay(Ljava/util/concurrent/TimeUnit;)J
+
+    .line 45
+    .line 46
+    .line 47
+    move-result-wide v1
+
+    .line 48
+    invoke-virtual {v0, v1, v2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    .line 49
+    .line 50
+    .line 51
+    const-string p0, " ms]"
+
+    .line 52
+    .line 53
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 54
+    .line 55
+    .line 56
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 57
+    .line 58
+    .line 59
+    move-result-object p0
+
+    .line 60
+    return-object p0
+
+    .line 61
+    :cond_3c
+    const/4 p0, 0x0
+
+    .line 62
+    return-object p0
+.end method
+
+.method public set(Ljava/lang/Object;)Z
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TV;)Z"
+        }
+    .end annotation
+
+    .line 1
+    if-nez p1, :cond_4
+
+    .line 2
+    .line 3
+    sget-object p1, Landroidx/work/impl/utils/futures/AbstractFuture;->NULL:Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    :cond_4
+    sget-object v0, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 6
+    .line 7
+    const/4 v1, 0x0
+
+    .line 8
+    invoke-virtual {v0, p0, v1, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 9
+    .line 10
+    .line 11
+    move-result p1
+
+    .line 12
+    if-eqz p1, :cond_12
+
+    .line 13
+    .line 14
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+
+    .line 15
+    .line 16
+    .line 17
+    const/4 p0, 0x1
+
+    .line 18
+    return p0
+
+    .line 19
+    :cond_12
+    const/4 p0, 0x0
+
+    .line 20
+    return p0
+.end method
+
+.method public setException(Ljava/lang/Throwable;)Z
+    .registers 4
+
+    .line 1
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 2
+    .line 3
+    invoke-static {p1}, Landroidx/work/impl/utils/futures/AbstractFuture;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object p1
+
+    .line 7
+    check-cast p1, Ljava/lang/Throwable;
+
+    .line 8
+    .line 9
+    invoke-direct {v0, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+
+    .line 10
+    .line 11
+    .line 12
+    sget-object p1, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 13
+    .line 14
+    const/4 v1, 0x0
+
+    .line 15
+    invoke-virtual {p1, p0, v1, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 16
+    .line 17
+    .line 18
+    move-result p1
+
+    .line 19
+    if-eqz p1, :cond_19
+
+    .line 20
+    .line 21
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+
+    .line 22
+    .line 23
+    .line 24
+    const/4 p0, 0x1
+
+    .line 25
+    return p0
+
+    .line 26
+    :cond_19
+    const/4 p0, 0x0
+
+    .line 27
+    return p0
+.end method
+
+.method public setFuture(Lgk1;)Z
+    .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lgk1;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    invoke-static {p1}, Landroidx/work/impl/utils/futures/AbstractFuture;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    .line 4
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 5
+    .line 6
+    const/4 v1, 0x0
+
+    .line 7
+    if-nez v0, :cond_44
+
+    .line 8
+    .line 9
+    invoke-interface {p1}, Ljava/util/concurrent/Future;->isDone()Z
+
+    .line 10
+    .line 11
+    .line 12
+    move-result v0
+
+    .line 13
+    const/4 v2, 0x1
+
+    .line 14
+    const/4 v3, 0x0
+
+    .line 15
+    if-eqz v0, :cond_20
+
+    .line 16
+    .line 17
+    invoke-static {p1}, Landroidx/work/impl/utils/futures/AbstractFuture;->getFutureValue(Lgk1;)Ljava/lang/Object;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object p1
+
+    .line 21
+    sget-object v0, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 22
+    .line 23
+    invoke-virtual {v0, p0, v3, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 24
+    .line 25
+    .line 26
+    move-result p1
+
+    .line 27
+    if-eqz p1, :cond_4f
+
+    .line 28
+    .line 29
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+
+    .line 30
+    .line 31
+    .line 32
+    return v2
+
+    .line 33
+    :cond_20
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+
+    .line 34
+    .line 35
+    invoke-direct {v0, p0, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;-><init>(Landroidx/work/impl/utils/futures/AbstractFuture;Lgk1;)V
+
+    .line 36
+    .line 37
+    .line 38
+    sget-object v4, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 39
+    .line 40
+    invoke-virtual {v4, p0, v3, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v3
+
+    .line 44
+    if-eqz v3, :cond_42
+
+    .line 45
+    .line 46
+    :try_start_2d
+    sget-object v1, Landroidx/work/impl/utils/futures/DirectExecutor;->INSTANCE:Landroidx/work/impl/utils/futures/DirectExecutor;
+
+    .line 47
+    .line 48
+    invoke-interface {p1, v0, v1}, Lgk1;->addListener(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+    :try_end_32
+    .catchall {:try_start_2d .. :try_end_32} :catchall_33
+
+    .line 49
+    .line 50
+    .line 51
+    return v2
+
+    .line 52
+    :catchall_33
+    move-exception p1
+
+    .line 53
+    :try_start_34
+    new-instance v1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 54
+    .line 55
+    invoke-direct {v1, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+    :try_end_39
+    .catchall {:try_start_34 .. :try_end_39} :catchall_3a
+
+    .line 56
+    .line 57
+    .line 58
+    goto :goto_3c
+
+    .line 59
+    :catchall_3a
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;->FALLBACK_INSTANCE:Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 60
+    .line 61
+    :goto_3c
+    sget-object p1, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 62
+    .line 63
+    invoke-virtual {p1, p0, v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 64
+    .line 65
+    .line 66
+    return v2
+
+    .line 67
+    :cond_42
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 68
+    .line 69
+    :cond_44
+    instance-of p0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 70
+    .line 71
+    if-eqz p0, :cond_4f
+
+    .line 72
+    .line 73
+    check-cast v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 74
+    .line 75
+    iget-boolean p0, v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->wasInterrupted:Z
+
+    .line 76
+    .line 77
+    invoke-interface {p1, p0}, Ljava/util/concurrent/Future;->cancel(Z)Z
+
+    .line 78
+    .line 79
+    .line 80
+    :cond_4f
+    return v1
+.end method
+
+.method public toString()Ljava/lang/String;
+    .registers 6
+
+    .line 1
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    invoke-super {p0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v1
+
+    .line 10
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 11
+    .line 12
+    .line 13
+    const-string v1, "[status="
+
+    .line 14
+    .line 15
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 16
+    .line 17
+    .line 18
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->isCancelled()Z
+
+    .line 19
+    .line 20
+    .line 21
+    move-result v1
+
+    .line 22
+    const-string v2, "]"
+
+    .line 23
+    .line 24
+    if-eqz v1, :cond_1f
+
+    .line 25
+    .line 26
+    const-string p0, "CANCELLED"
+
+    .line 27
+    .line 28
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 29
+    .line 30
+    .line 31
+    goto :goto_64
+
+    .line 32
+    :cond_1f
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->isDone()Z
+
+    .line 33
+    .line 34
+    .line 35
+    move-result v1
+
+    .line 36
+    if-eqz v1, :cond_29
+
+    .line 37
+    .line 38
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->addDoneString(Ljava/lang/StringBuilder;)V
+
+    .line 39
+    .line 40
+    .line 41
+    goto :goto_64
+
+    .line 42
+    :cond_29
+    :try_start_29
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->pendingToString()Ljava/lang/String;
+
+    .line 43
+    .line 44
+    .line 45
+    move-result-object v1
+    :try_end_2d
+    .catch Ljava/lang/RuntimeException; {:try_start_29 .. :try_end_2d} :catch_2e
+
+    .line 46
+    goto :goto_41
+
+    .line 47
+    :catch_2e
+    move-exception v1
+
+    .line 48
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    .line 49
+    .line 50
+    const-string v4, "Exception thrown from implementation: "
+
+    .line 51
+    .line 52
+    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    .line 53
+    .line 54
+    .line 55
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 56
+    .line 57
+    .line 58
+    move-result-object v1
+
+    .line 59
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 60
+    .line 61
+    .line 62
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 63
+    .line 64
+    .line 65
+    move-result-object v1
+
+    .line 66
+    :goto_41
+    if-eqz v1, :cond_55
+
+    .line 67
+    .line 68
+    invoke-virtual {v1}, Ljava/lang/String;->isEmpty()Z
+
+    .line 69
+    .line 70
+    .line 71
+    move-result v3
+
+    .line 72
+    if-nez v3, :cond_55
+
+    .line 73
+    .line 74
+    const-string p0, "PENDING, info=["
+
+    .line 75
+    .line 76
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 77
+    .line 78
+    .line 79
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 80
+    .line 81
+    .line 82
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 83
+    .line 84
+    .line 85
+    goto :goto_64
+
+    .line 86
+    :cond_55
+    invoke-virtual {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->isDone()Z
+
+    .line 87
+    .line 88
+    .line 89
+    move-result v1
+
+    .line 90
+    if-eqz v1, :cond_5f
+
+    .line 91
+    .line 92
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->addDoneString(Ljava/lang/StringBuilder;)V
+
+    .line 93
+    .line 94
+    .line 95
+    goto :goto_64
+
+    .line 96
+    :cond_5f
+    const-string p0, "PENDING"
+
+    .line 97
+    .line 98
+    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 99
+    .line 100
+    .line 101
+    :goto_64
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 102
+    .line 103
+    .line 104
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 105
+    .line 106
+    .line 107
+    move-result-object p0
+
+    .line 108
+    return-object p0
+.end method
+
+.method public final wasInterrupted()Z
+    .registers 2
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 2
+    .line 3
+    instance-of v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 4
+    .line 5
+    if-eqz v0, :cond_e
+
+    .line 6
+    .line 7
+    check-cast p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 8
+    .line 9
+    iget-boolean p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->wasInterrupted:Z
+
+    .line 10
+    .line 11
+    if-eqz p0, :cond_e
+
+    .line 12
+    .line 13
+    const/4 p0, 0x1
+
+    .line 14
+    return p0
+
+    .line 15
+    :cond_e
+    const/4 p0, 0x0
+
+    .line 16
+    return p0
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.AnonymousClass1 (androidx.work.impl.utils.futures.AbstractFuture$1)
+.class synthetic Landroidx/work/impl/utils/futures/AbstractFuture$1;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1009
+    name = null
+.end annotation
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.AtomicHelper (androidx.work.impl.utils.futures.AbstractFuture$AtomicHelper)
+.class abstract Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x409
+    name = "AtomicHelper"
+.end annotation
+
+
+# direct methods
+.method private constructor <init>()V
+    .registers 1
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public synthetic constructor <init>(Landroidx/work/impl/utils/futures/AbstractFuture$1;)V
+    .registers 2
+
+    .line 5
+    invoke-direct {p0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract casListeners(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Z
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            ")Z"
+        }
+    .end annotation
+.end method
+
+.method public abstract casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Object;",
+            ")Z"
+        }
+    .end annotation
+.end method
+
+.method public abstract casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ")Z"
+        }
+    .end annotation
+.end method
+
+.method public abstract putNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+.end method
+
+.method public abstract putThread(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Ljava/lang/Thread;)V
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.Cancellation (androidx.work.impl.utils.futures.AbstractFuture$Cancellation)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Cancellation"
+.end annotation
+
+
+# static fields
+.field static final CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+.field static final CAUSELESS_INTERRUPTED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+
+# instance fields
+.field final cause:Ljava/lang/Throwable;
+
+.field final wasInterrupted:Z
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    .line 1
+    sget-boolean v0, Landroidx/work/impl/utils/futures/AbstractFuture;->GENERATE_CANCELLATION_CAUSES:Z
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    if-eqz v0, :cond_a
+
+    .line 5
+    .line 6
+    sput-object v1, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 7
+    .line 8
+    sput-object v1, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_INTERRUPTED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 9
+    .line 10
+    return-void
+
+    .line 11
+    :cond_a
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 12
+    .line 13
+    const/4 v2, 0x0
+
+    .line 14
+    invoke-direct {v0, v2, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;-><init>(ZLjava/lang/Throwable;)V
+
+    .line 15
+    .line 16
+    .line 17
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_CANCELLED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 18
+    .line 19
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 20
+    .line 21
+    const/4 v2, 0x1
+
+    .line 22
+    invoke-direct {v0, v2, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;-><init>(ZLjava/lang/Throwable;)V
+
+    .line 23
+    .line 24
+    .line 25
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->CAUSELESS_INTERRUPTED:Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;
+
+    .line 26
+    .line 27
+    return-void
+.end method
+
+.method public constructor <init>(ZLjava/lang/Throwable;)V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-boolean p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->wasInterrupted:Z
+
+    .line 5
+    .line 6
+    iput-object p2, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Cancellation;->cause:Ljava/lang/Throwable;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.Failure (androidx.work.impl.utils.futures.AbstractFuture$Failure)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Failure"
+.end annotation
+
+
+# static fields
+.field static final FALLBACK_INSTANCE:Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+
+# instance fields
+.field final exception:Ljava/lang/Throwable;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 3
+
+    .line 1
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 2
+    .line 3
+    new-instance v1, Landroidx/work/impl/utils/futures/AbstractFuture$Failure$1;
+
+    .line 4
+    .line 5
+    const-string v2, "Failure occurred while trying to finish a future."
+
+    .line 6
+    .line 7
+    invoke-direct {v1, v2}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure$1;-><init>(Ljava/lang/String;)V
+
+    .line 8
+    .line 9
+    .line 10
+    invoke-direct {v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;-><init>(Ljava/lang/Throwable;)V
+
+    .line 11
+    .line 12
+    .line 13
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;->FALLBACK_INSTANCE:Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+
+    .line 14
+    .line 15
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Throwable;)V
+    .registers 2
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-static {p1}, Landroidx/work/impl/utils/futures/AbstractFuture;->checkNotNull(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 5
+    .line 6
+    .line 7
+    move-result-object p1
+
+    .line 8
+    check-cast p1, Ljava/lang/Throwable;
+
+    .line 9
+    .line 10
+    iput-object p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Failure;->exception:Ljava/lang/Throwable;
+
+    .line 11
+    .line 12
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.Failure.AnonymousClass1 (androidx.work.impl.utils.futures.AbstractFuture$Failure$1)
+.class Landroidx/work/impl/utils/futures/AbstractFuture$Failure$1;
+.super Ljava/lang/Throwable;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture$Failure;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = null
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;)V
+    .registers 2
+
+    .line 1
+    invoke-direct {p0, p1}, Ljava/lang/Throwable;-><init>(Ljava/lang/String;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public declared-synchronized fillInStackTrace()Ljava/lang/Throwable;
+    .registers 1
+
+    .line 1
+    monitor-enter p0
+
+    .line 2
+    monitor-exit p0
+
+    .line 3
+    return-object p0
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.Listener (androidx.work.impl.utils.futures.AbstractFuture$Listener)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Listener"
+.end annotation
+
+
+# static fields
+.field static final TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+
+# instance fields
+.field final executor:Ljava/util/concurrent/Executor;
+
+.field next:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+.field final task:Ljava/lang/Runnable;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    .line 1
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, v1, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;-><init>(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+
+    .line 5
+    .line 6
+    .line 7
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 8
+    .line 9
+    return-void
+.end method
+
+.method public constructor <init>(Ljava/lang/Runnable;Ljava/util/concurrent/Executor;)V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->task:Ljava/lang/Runnable;
+
+    .line 5
+    .line 6
+    iput-object p2, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Listener;->executor:Ljava/util/concurrent/Executor;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.SafeAtomicHelper (androidx.work.impl.utils.futures.AbstractFuture$SafeAtomicHelper)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;
+.super Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SafeAtomicHelper"
+.end annotation
+
+
+# instance fields
+.field final listenersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field final valueUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Ljava/lang/Object;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field final waiterNextUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field final waiterThreadUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Ljava/lang/Thread;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field final waitersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;)V
+    .registers 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Ljava/lang/Thread;",
+            ">;",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ">;",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ">;",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            ">;",
+            "Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater<",
+            "Landroidx/work/impl/utils/futures/AbstractFuture;",
+            "Ljava/lang/Object;",
+            ">;)V"
+        }
+    .end annotation
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;-><init>(Landroidx/work/impl/utils/futures/AbstractFuture$1;)V
+
+    .line 3
+    .line 4
+    .line 5
+    iput-object p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waiterThreadUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 6
+    .line 7
+    iput-object p2, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waiterNextUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 8
+    .line 9
+    iput-object p3, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waitersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 10
+    .line 11
+    iput-object p4, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->listenersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 12
+    .line 13
+    iput-object p5, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->valueUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 14
+    .line 15
+    return-void
+.end method
+
+
+# virtual methods
+.method public casListeners(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Z
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->listenersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 2
+    .line 3
+    :cond_2
+    invoke-virtual {p0, p1, p2, p3}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    if-eqz v0, :cond_a
+
+    .line 8
+    .line 9
+    const/4 p0, 0x1
+
+    .line 10
+    return p0
+
+    .line 11
+    :cond_a
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 12
+    .line 13
+    .line 14
+    move-result-object v0
+
+    .line 15
+    if-eq v0, p2, :cond_2
+
+    .line 16
+    .line 17
+    const/4 p0, 0x0
+
+    .line 18
+    return p0
+.end method
+
+.method public casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Object;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->valueUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 2
+    .line 3
+    :cond_2
+    invoke-virtual {p0, p1, p2, p3}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    if-eqz v0, :cond_a
+
+    .line 8
+    .line 9
+    const/4 p0, 0x1
+
+    .line 10
+    return p0
+
+    .line 11
+    :cond_a
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 12
+    .line 13
+    .line 14
+    move-result-object v0
+
+    .line 15
+    if-eq v0, p2, :cond_2
+
+    .line 16
+    .line 17
+    const/4 p0, 0x0
+
+    .line 18
+    return p0
+.end method
+
+.method public casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+    .registers 5
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waitersUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 2
+    .line 3
+    :cond_2
+    invoke-virtual {p0, p1, p2, p3}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->compareAndSet(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    if-eqz v0, :cond_a
+
+    .line 8
+    .line 9
+    const/4 p0, 0x1
+
+    .line 10
+    return p0
+
+    .line 11
+    :cond_a
+    invoke-virtual {p0, p1}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 12
+    .line 13
+    .line 14
+    move-result-object v0
+
+    .line 15
+    if-eq v0, p2, :cond_2
+
+    .line 16
+    .line 17
+    const/4 p0, 0x0
+
+    .line 18
+    return p0
+.end method
+
+.method public putNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+    .registers 3
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waiterNextUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0, p1, p2}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->lazySet(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public putThread(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Ljava/lang/Thread;)V
+    .registers 3
+
+    .line 1
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SafeAtomicHelper;->waiterThreadUpdater:Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0, p1, p2}, Ljava/util/concurrent/atomic/AtomicReferenceFieldUpdater;->lazySet(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.SetFuture (androidx.work.impl.utils.futures.AbstractFuture$SetFuture)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SetFuture"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<V:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Ljava/lang/Runnable;"
+    }
+.end annotation
+
+
+# instance fields
+.field final future:Lgk1;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lgk1;"
+        }
+    .end annotation
+.end field
+
+.field final owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "TV;>;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>(Landroidx/work/impl/utils/futures/AbstractFuture;Lgk1;)V
+    .registers 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "TV;>;",
+            "Lgk1;",
+            ")V"
+        }
+    .end annotation
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 5
+    .line 6
+    iput-object p2, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->future:Lgk1;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .registers 4
+
+    .line 1
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 2
+    .line 3
+    iget-object v0, v0, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 4
+    .line 5
+    if-eq v0, p0, :cond_7
+
+    .line 6
+    .line 7
+    goto :goto_1c
+
+    .line 8
+    :cond_7
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->future:Lgk1;
+
+    .line 9
+    .line 10
+    invoke-static {v0}, Landroidx/work/impl/utils/futures/AbstractFuture;->getFutureValue(Lgk1;)Ljava/lang/Object;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object v0
+
+    .line 14
+    sget-object v1, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 15
+    .line 16
+    iget-object v2, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 17
+    .line 18
+    invoke-virtual {v1, v2, p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    .line 19
+    .line 20
+    .line 21
+    move-result v0
+
+    .line 22
+    if-eqz v0, :cond_1c
+
+    .line 23
+    .line 24
+    iget-object p0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$SetFuture;->owner:Landroidx/work/impl/utils/futures/AbstractFuture;
+
+    .line 25
+    .line 26
+    invoke-static {p0}, Landroidx/work/impl/utils/futures/AbstractFuture;->complete(Landroidx/work/impl/utils/futures/AbstractFuture;)V
+
+    .line 27
+    .line 28
+    .line 29
+    :cond_1c
+    :goto_1c
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.SynchronizedHelper (androidx.work.impl.utils.futures.AbstractFuture$SynchronizedHelper)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$SynchronizedHelper;
+.super Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "SynchronizedHelper"
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .registers 2
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    invoke-direct {p0, v0}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;-><init>(Landroidx/work/impl/utils/futures/AbstractFuture$1;)V
+
+    .line 3
+    .line 4
+    .line 5
+    return-void
+.end method
+
+
+# virtual methods
+.method public casListeners(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;Landroidx/work/impl/utils/futures/AbstractFuture$Listener;)Z
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Listener;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    monitor-enter p1
+
+    .line 2
+    :try_start_1
+    iget-object p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 3
+    .line 4
+    if-ne p0, p2, :cond_c
+
+    .line 5
+    .line 6
+    iput-object p3, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->listeners:Landroidx/work/impl/utils/futures/AbstractFuture$Listener;
+
+    .line 7
+    .line 8
+    const/4 p0, 0x1
+
+    .line 9
+    monitor-exit p1
+
+    .line 10
+    return p0
+
+    .line 11
+    :catchall_a
+    move-exception p0
+
+    .line 12
+    goto :goto_f
+
+    .line 13
+    :cond_c
+    const/4 p0, 0x0
+
+    .line 14
+    monitor-exit p1
+
+    .line 15
+    return p0
+
+    .line 16
+    :goto_f
+    monitor-exit p1
+    :try_end_10
+    .catchall {:try_start_1 .. :try_end_10} :catchall_a
+
+    .line 17
+    throw p0
+.end method
+
+.method public casValue(Landroidx/work/impl/utils/futures/AbstractFuture;Ljava/lang/Object;Ljava/lang/Object;)Z
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Ljava/lang/Object;",
+            "Ljava/lang/Object;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    monitor-enter p1
+
+    .line 2
+    :try_start_1
+    iget-object p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 3
+    .line 4
+    if-ne p0, p2, :cond_c
+
+    .line 5
+    .line 6
+    iput-object p3, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->value:Ljava/lang/Object;
+
+    .line 7
+    .line 8
+    const/4 p0, 0x1
+
+    .line 9
+    monitor-exit p1
+
+    .line 10
+    return p0
+
+    .line 11
+    :catchall_a
+    move-exception p0
+
+    .line 12
+    goto :goto_f
+
+    .line 13
+    :cond_c
+    const/4 p0, 0x0
+
+    .line 14
+    monitor-exit p1
+
+    .line 15
+    return p0
+
+    .line 16
+    :goto_f
+    monitor-exit p1
+    :try_end_10
+    .catchall {:try_start_1 .. :try_end_10} :catchall_a
+
+    .line 17
+    throw p0
+.end method
+
+.method public casWaiters(Landroidx/work/impl/utils/futures/AbstractFuture;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)Z
+    .registers 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroidx/work/impl/utils/futures/AbstractFuture<",
+            "*>;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            "Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;",
+            ")Z"
+        }
+    .end annotation
+
+    .line 1
+    monitor-enter p1
+
+    .line 2
+    :try_start_1
+    iget-object p0, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 3
+    .line 4
+    if-ne p0, p2, :cond_c
+
+    .line 5
+    .line 6
+    iput-object p3, p1, Landroidx/work/impl/utils/futures/AbstractFuture;->waiters:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 7
+    .line 8
+    const/4 p0, 0x1
+
+    .line 9
+    monitor-exit p1
+
+    .line 10
+    return p0
+
+    .line 11
+    :catchall_a
+    move-exception p0
+
+    .line 12
+    goto :goto_f
+
+    .line 13
+    :cond_c
+    const/4 p0, 0x0
+
+    .line 14
+    monitor-exit p1
+
+    .line 15
+    return p0
+
+    .line 16
+    :goto_f
+    monitor-exit p1
+    :try_end_10
+    .catchall {:try_start_1 .. :try_end_10} :catchall_a
+
+    .line 17
+    throw p0
+.end method
+
+.method public putNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+    .registers 3
+
+    .line 1
+    iput-object p2, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->next:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+.method public putThread(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Ljava/lang/Thread;)V
+    .registers 3
+
+    .line 1
+    iput-object p2, p1, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 2
+    .line 3
+    return-void
+.end method
+
+###### Class androidx.work.impl.utils.futures.AbstractFuture.Waiter (androidx.work.impl.utils.futures.AbstractFuture$Waiter)
+.class final Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Landroidx/work/impl/utils/futures/AbstractFuture;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x19
+    name = "Waiter"
+.end annotation
+
+
+# static fields
+.field static final TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+
+# instance fields
+.field volatile next:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+.field volatile thread:Ljava/lang/Thread;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 2
+
+    .line 1
+    new-instance v0, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-direct {v0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;-><init>(Z)V
+
+    .line 5
+    .line 6
+    .line 7
+    sput-object v0, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->TOMBSTONE:Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;
+
+    .line 8
+    .line 9
+    return-void
+.end method
+
+.method public constructor <init>()V
+    .registers 3
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    sget-object v0, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 5
+    .line 6
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    .line 7
+    .line 8
+    .line 9
+    move-result-object v1
+
+    .line 10
+    invoke-virtual {v0, p0, v1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->putThread(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Ljava/lang/Thread;)V
+
+    .line 11
+    .line 12
+    .line 13
+    return-void
+.end method
+
+.method public constructor <init>(Z)V
+    .registers 2
+
+    .line 14
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public setNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+    .registers 3
+
+    .line 1
+    sget-object v0, Landroidx/work/impl/utils/futures/AbstractFuture;->ATOMIC_HELPER:Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0, p0, p1}, Landroidx/work/impl/utils/futures/AbstractFuture$AtomicHelper;->putNext(Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;)V
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public unpark()V
+    .registers 3
+
+    .line 1
+    iget-object v0, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_a
+
+    .line 4
+    .line 5
+    const/4 v1, 0x0
+
+    .line 6
+    iput-object v1, p0, Landroidx/work/impl/utils/futures/AbstractFuture$Waiter;->thread:Ljava/lang/Thread;
+
+    .line 7
+    .line 8
+    invoke-static {v0}, Ljava/util/concurrent/locks/LockSupport;->unpark(Ljava/lang/Thread;)V
+
+    .line 9
+    .line 10
+    .line 11
+    :cond_a
+    return-void
+.end method

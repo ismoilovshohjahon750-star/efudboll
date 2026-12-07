@@ -1,0 +1,137 @@
+###### Class defpackage.eu3 (eu3)
+.class public abstract Leu3;
+.super Ljava/lang/Object;
+.source "r8-map-id-cc2dc02412e55dd11e53f136228c7003f4028877a4b7a333dd35c7ef7974c12c"
+
+
+# static fields
+.field public static final synthetic a:I
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .registers 1
+
+    .line 1
+    const-class v0, Leu3;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Ljava/lang/Class;->getClassLoader()Ljava/lang/ClassLoader;
+
+    .line 4
+    .line 5
+    .line 6
+    return-void
+.end method
+
+.method public static a(Landroid/os/Parcel;Landroid/os/Parcelable$Creator;)Landroid/os/Parcelable;
+    .registers 3
+
+    .line 1
+    invoke-virtual {p0}, Landroid/os/Parcel;->readInt()I
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-nez v0, :cond_8
+
+    .line 6
+    .line 7
+    const/4 p0, 0x0
+
+    .line 8
+    return-object p0
+
+    .line 9
+    :cond_8
+    invoke-interface {p1, p0}, Landroid/os/Parcelable$Creator;->createFromParcel(Landroid/os/Parcel;)Ljava/lang/Object;
+
+    .line 10
+    .line 11
+    .line 12
+    move-result-object p0
+
+    .line 13
+    check-cast p0, Landroid/os/Parcelable;
+
+    .line 14
+    .line 15
+    return-object p0
+.end method
+
+.method public static b(Landroid/os/Parcel;)V
+    .registers 4
+
+    .line 1
+    invoke-virtual {p0}, Landroid/os/Parcel;->dataAvail()I
+
+    .line 2
+    .line 3
+    .line 4
+    move-result p0
+
+    .line 5
+    if-gtz p0, :cond_7
+
+    .line 6
+    .line 7
+    return-void
+
+    .line 8
+    :cond_7
+    new-instance v0, Landroid/os/BadParcelableException;
+
+    .line 9
+    .line 10
+    invoke-static {p0}, Ljava/lang/String;->valueOf(I)Ljava/lang/String;
+
+    .line 11
+    .line 12
+    .line 13
+    move-result-object v1
+
+    .line 14
+    invoke-virtual {v1}, Ljava/lang/String;->length()I
+
+    .line 15
+    .line 16
+    .line 17
+    move-result v1
+
+    .line 18
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    .line 19
+    .line 20
+    add-int/lit8 v1, v1, 0x2d
+
+    .line 21
+    .line 22
+    invoke-direct {v2, v1}, Ljava/lang/StringBuilder;-><init>(I)V
+
+    .line 23
+    .line 24
+    .line 25
+    const-string v1, "Parcel data not fully consumed, unread size: "
+
+    .line 26
+    .line 27
+    invoke-static {v2, v1, p0}, Laj2;->q(Ljava/lang/StringBuilder;Ljava/lang/String;I)Ljava/lang/String;
+
+    .line 28
+    .line 29
+    .line 30
+    move-result-object p0
+
+    .line 31
+    invoke-direct {v0, p0}, Landroid/os/BadParcelableException;-><init>(Ljava/lang/String;)V
+
+    .line 32
+    .line 33
+    .line 34
+    throw v0
+.end method
